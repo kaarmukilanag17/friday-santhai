@@ -135,6 +135,15 @@
   "check": false
  },
  {
+  "k": "grapes",
+  "title": "Trompe l’œil still life with a bunch of white and black grapes (by Vicomtesse Iphigénie Decaux, née Milet de Mureau).jpg",
+  "artist": "Iphigénie Decaux-Milet-Moreau",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Trompe_l%E2%80%99%C5%93il_still_life_with_a_bunch_of_white_and_black_grapes_(by_Vicomtesse_Iphig%C3%A9nie_Decaux,_n%C3%A9e_Milet_de_Mureau).jpg",
+  "score": 3.83,
+  "check": false
+ },
+ {
   "k": "mint",
   "title": "Banana Bunch Top Virus-fr.png",
   "artist": "Spedona (fichier original : State of Hawaii)",
@@ -180,12 +189,39 @@
   "check": false
  },
  {
+  "k": "orange",
+  "title": "Orange sliced on white background.jpg",
+  "artist": "Paolo Neo",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_sliced_on_white_background.jpg",
+  "score": 3.77,
+  "check": false
+ },
+ {
+  "k": "pomegranate",
+  "title": "Pomegranate (fruit).jpg",
+  "artist": "Augustus Binu : flickr",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_(fruit).jpg",
+  "score": 3.77,
+  "check": false
+ },
+ {
   "k": "pumpkin",
   "title": "Pumpkin-Pie-Slice.jpg",
   "artist": "Evan-Amos",
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pumpkin-Pie-Slice.jpg",
   "score": 3.7,
+  "check": false
+ },
+ {
+  "k": "radish",
+  "title": "White Radish Seeds.jpg",
+  "artist": "Sanjay Acharya",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Radish_Seeds.jpg",
+  "score": 3.16,
   "check": false
  },
  {
@@ -196,6 +232,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:Green_raw_bananas_-_Overexposed.jpg",
   "score": 1.06,
   "check": true
+ },
+ {
+  "k": "redbanana",
+  "title": "2 red bananas.png",
+  "artist": "Explosius at English Wikipedia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:2_red_bananas.png",
+  "score": 2.71,
+  "check": false
+ },
+ {
+  "k": "sathukudi",
+  "title": "Limonette de Marrakech 2.jpg",
+  "artist": "Jpbrigand",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Limonette_de_Marrakech_2.jpg",
+  "score": 3.2,
+  "check": false
  },
  {
   "k": "shallot",
