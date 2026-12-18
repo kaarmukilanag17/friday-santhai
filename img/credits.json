@@ -19,11 +19,11 @@
  },
  {
   "k": "ash",
-  "title": "Ash Gourd (benincasa pruriens) at Pogallapalli village in Andhra Pradesh.jpg",
-  "artist": "Adityamadhav83",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Ash_Gourd_(benincasa_pruriens)_at_Pogallapalli_village_in_Andhra_Pradesh.jpg",
-  "score": 0.94,
+  "title": "A winter melon, gourd , wax gourd , KyaukFaYonTee.jpg",
+  "artist": "GTSPACE",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_winter_melon,_gourd_,_wax_gourd_,_KyaukFaYonTee.jpg",
+  "score": 1.02,
   "check": true
  },
  {
@@ -55,12 +55,12 @@
  },
  {
   "k": "bitter",
-  "title": "Tonkatsu Narikura (54252881048).jpg",
-  "artist": "Dale Cruse from San Francisco, CA, USA",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tonkatsu_Narikura_(54252881048).jpg",
-  "score": 0.4,
-  "check": true
+  "title": "Momordica-charantia-female-flower.jpg",
+  "artist": "NotAnonymous",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Momordica-charantia-female-flower.jpg",
+  "score": 4.25,
+  "check": false
  },
  {
   "k": "bottle",
@@ -97,6 +97,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Green_chillies_variety.jpg",
   "score": 1.01,
   "check": true
+ },
+ {
+  "k": "chowchow",
+  "title": "Xanthium strumarium MHNT.BOT.2004.0.213.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Xanthium_strumarium_MHNT.BOT.2004.0.213.jpg",
+  "score": 3.7,
+  "check": false
  },
  {
   "k": "cluster",
@@ -235,11 +244,11 @@
  },
  {
   "k": "pumpkin",
-  "title": "Pumpkin-Pie-Slice.jpg",
-  "artist": "Evan-Amos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin-Pie-Slice.jpg",
-  "score": 3.7,
+  "title": "Chocolate Candies in Pumpkin Pail (5076897960).jpg",
+  "artist": "TheCulinaryGeek from Chicago, USA",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chocolate_Candies_in_Pumpkin_Pail_(5076897960).jpg",
+  "score": 5.1,
   "check": false
  },
  {
@@ -270,6 +279,15 @@
   "check": false
  },
  {
+  "k": "ridge",
+  "title": "Luffa operculata MHNT.BOT.2011.3.93.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Luffa_operculata_MHNT.BOT.2011.3.93.jpg",
+  "score": 5.08,
+  "check": false
+ },
+ {
   "k": "sathukudi",
   "title": "Limonette de Marrakech 2.jpg",
   "artist": "Jpbrigand",
@@ -286,6 +304,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Shallots-Whole.jpg",
   "score": 3.58,
   "check": false
+ },
+ {
+  "k": "snake",
+  "title": "Edible immature Lagenaria siceraria fruits, longissima snake gourds.jpg",
+  "artist": "Jim, the Photographer",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edible_immature_Lagenaria_siceraria_fruits,_longissima_snake_gourds.jpg",
+  "score": 1.14,
+  "check": true
  },
  {
   "k": "tomato",
