@@ -46,12 +46,12 @@
  },
  {
   "k": "beetroot",
-  "title": "Beetroot(1).jpg",
-  "artist": "Kiwima",
+  "title": "Beetroot2.jpg",
+  "artist": "Tiia Monto",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Beetroot(1).jpg",
-  "score": 0.92,
-  "check": true
+  "page": "https://commons.wikimedia.org/wiki/File:Beetroot2.jpg",
+  "score": 5.26,
+  "check": false
  },
  {
   "k": "bitter",
@@ -96,6 +96,15 @@
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Green-Bell-Pepper.jpg",
   "score": 3.84,
+  "check": false
+ },
+ {
+  "k": "carrot",
+  "title": "Vegetable-Carrot-Bundle-wStalks.jpg",
+  "artist": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "score": 4.99,
   "check": false
  },
  {
@@ -225,6 +234,15 @@
   "check": false
  },
  {
+  "k": "murungaikeerai",
+  "title": "Seeds of Moringa oleifera.jpg",
+  "artist": "Lionel Allorge",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seeds_of_Moringa_oleifera.jpg",
+  "score": 4.6,
+  "check": false
+ },
+ {
   "k": "mushroom",
   "title": "Baby-Port-Mushrooms.jpg",
   "artist": "Evan-Amos",
@@ -261,6 +279,15 @@
   "check": false
  },
  {
+  "k": "palak",
+  "title": "Spinach pizza.jpg",
+  "artist": "Agnieszka Kwiecień (Nova",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinach_pizza.jpg",
+  "score": 5.14,
+  "check": false
+ },
+ {
   "k": "peas",
   "title": "NCI peas in pod.jpg",
   "artist": "Renee Comet (photographer) AV Number: AV-9400-4164",
@@ -276,6 +303,24 @@
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_(fruit).jpg",
   "score": 3.77,
+  "check": false
+ },
+ {
+  "k": "ponnanganni",
+  "title": "Alternanthera sessilis (64234).jpg",
+  "artist": "Nativeplants garden",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alternanthera_sessilis_(64234).jpg",
+  "score": 0.97,
+  "check": true
+ },
+ {
+  "k": "potato",
+  "title": "Potato with sprouts.jpg",
+  "artist": "ZooFari",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Potato_with_sprouts.jpg",
+  "score": 4.99,
   "check": false
  },
  {
