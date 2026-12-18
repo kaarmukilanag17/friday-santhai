@@ -1,0 +1,44 @@
+name: Update prices and publish app
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"   # every day 08:47 India time
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Sulur Uzhavar Sandhai prices
+        env:
+          DATA_GOV_KEY: ${{ secrets.DATA_GOV_KEY }}
+        run: |
+          pip install requests pillow
+          python scripts/make_icons.py
+          python scripts/fetch_uzhavar.py || echo "price fetch failed, keeping old prices"
+      - name: Save new prices
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data icon-192.png icon-512.png || true
+          git diff --cached --quiet || (git commit -m "Daily uzhavar prices" && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
