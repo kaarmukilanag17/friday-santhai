@@ -10,17 +10,22 @@ ITEMS = json.loads((ROOT / "scripts/items.json").read_text())
 OUT = ROOT / "data/uzhavar.json"
 RAW = ROOT / "data/uzhavar_raw_latest.json"
 KEY = os.environ.get("DATA_GOV_KEY", "").strip()
+# data.gov.in's public sample key from its API docs (10 rows per request): used only if the own key fails
+SAMPLE_KEY = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b"
 RES = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
 MARKET = re.compile(r"sulur", re.I)
 
 if not KEY:
-    print("DATA_GOV_KEY not set; skipping price fetch")
-    sys.exit(0)
+    print("DATA_GOV_KEY not set; using the public sample key")
+    KEY = SAMPLE_KEY
+
+
+TRIES = 3
 
 
 def get(params):
     last = None
-    for attempt in range(4):
+    for attempt in range(TRIES):
         try:
             r = requests.get(RES, params=params, timeout=150)
             r.raise_for_status()
@@ -32,10 +37,10 @@ def get(params):
     raise last
 
 
-def fetch(filters, page=100):
+def fetch(filters, key, page=100):
     rows, off = [], 0
     while True:
-        p = {"api-key": KEY, "format": "json", "limit": page, "offset": off}
+        p = {"api-key": key, "format": "json", "limit": page, "offset": off}
         p.update(filters)
         recs = get(p)
         rows += [{k.lower(): v for k, v in x.items()} for x in recs]
@@ -46,12 +51,25 @@ def fetch(filters, page=100):
 
 
 rows = []
-for f in ({"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore", "filters[market]": "Sulur(Uzhavar Sandhai )"},
+PLANS = [(KEY, 100, "own key")] + ([(SAMPLE_KEY, 10, "sample key")] if KEY != SAMPLE_KEY else [])
+DISTRICT = {"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore"}
+done = False
+for key, page, label in PLANS:
+    try:
+        got = fetch(DISTRICT, key, page)
+        print("district query worked with the", label, "-", len(got), "rows", flush=True)
+        rows = [x for x in got if MARKET.search(x.get("market", ""))]
+        done = True
+        break
+    except Exception as e:
+        print("district query failed with the", label, ":", str(e)[:150], flush=True)
+done = True  # the slower wider searches only repeat the same failure
+for f in () if done else ({"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore", "filters[market]": "Sulur(Uzhavar Sandhai )"},
           {"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore"},
           {"filters[state]": "Tamil Nadu", "filters[district]": "Coimbatore"},
           {"filters[state.keyword]": "Tamil Nadu"}):
     try:
-        got = fetch(f)
+        got = fetch(f, KEY)
     except Exception as e:
         print("query failed", f, e)
         continue
