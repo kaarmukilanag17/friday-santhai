@@ -81,12 +81,30 @@
   "check": false
  },
  {
+  "k": "cabbage",
+  "title": "Cabbage-taro 001.jpg",
+  "artist": "Ocdp",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cabbage-taro_001.jpg",
+  "score": 4.9,
+  "check": false
+ },
+ {
   "k": "capsicum",
   "title": "Green-Bell-Pepper.jpg",
   "artist": "Evan-Amos",
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Green-Bell-Pepper.jpg",
   "score": 3.84,
+  "check": false
+ },
+ {
+  "k": "cauli",
+  "title": "Cauliflower 2.jpg",
+  "artist": "Tiia Monto",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cauliflower_2.jpg",
+  "score": 4.47,
   "check": false
  },
  {
@@ -127,11 +145,11 @@
  },
  {
   "k": "corn",
-  "title": "Zea mays 'arc en ciel inca' MHNT.BOT.2015.34.2.jpg",
-  "artist": "Roger Culos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Zea_mays_%27arc_en_ciel_inca%27_MHNT.BOT.2015.34.2.jpg",
-  "score": 3.2,
+  "title": "Dent Corn 'Oaxacan Green' (Zea mays) MHNT 2.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dent_Corn_%27Oaxacan_Green%27_(Zea_mays)_MHNT_2.jpg",
+  "score": 5.13,
   "check": false
  },
  {
@@ -180,6 +198,15 @@
   "check": false
  },
  {
+  "k": "lemon",
+  "title": "Limes with halves.jpg",
+  "artist": "Jiafei Slay Queen",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Limes_with_halves.jpg",
+  "score": 5.14,
+  "check": false
+ },
+ {
   "k": "mint",
   "title": "Banana Bunch Top Virus-fr.png",
   "artist": "Spedona (fichier original : State of Hawaii)",
@@ -199,12 +226,12 @@
  },
  {
   "k": "mushroom",
-  "title": "Holwaya mucida.Mushrooms of Russia.jpg",
-  "artist": "Nikolay Kashpor",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Holwaya_mucida.Mushrooms_of_Russia.jpg",
-  "score": 0.74,
-  "check": true
+  "title": "Baby-Port-Mushrooms.jpg",
+  "artist": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Baby-Port-Mushrooms.jpg",
+  "score": 5.1,
+  "check": false
  },
  {
   "k": "okra",
@@ -231,6 +258,15 @@
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Orange_sliced_on_white_background.jpg",
   "score": 3.77,
+  "check": false
+ },
+ {
+  "k": "peas",
+  "title": "NCI peas in pod.jpg",
+  "artist": "Renee Comet (photographer) AV Number: AV-9400-4164",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:NCI_peas_in_pod.jpg",
+  "score": 5.0,
   "check": false
  },
  {
