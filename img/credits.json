@@ -28,12 +28,21 @@
  },
  {
   "k": "avarai",
-  "title": "Lablab purpureus (hyacinth bean), view 2 (SaatPilot).jpg",
-  "artist": "Steffen Bauer SaatPilot",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Lablab_purpureus_(hyacinth_bean),_view_2_(SaatPilot).jpg",
-  "score": 0.86,
-  "check": true
+  "title": "Pinto Beans Seeds.jpg",
+  "artist": "Sanjay Acharya",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pinto_Beans_Seeds.jpg",
+  "score": 4.3,
+  "check": false
+ },
+ {
+  "k": "beans",
+  "title": "Lima beans (1).jpg",
+  "artist": "Renee Comet (Photographer)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lima_beans_(1).jpg",
+  "score": 5.06,
+  "check": false
  },
  {
   "k": "beetroot",
@@ -95,7 +104,7 @@
   "artist": "Steffen Bauer SaatPilot",
   "license": "CC BY 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cyamopsis_tetragonoloba_(guar,_cluster_bean)_(SaatPilot).jpg",
-  "score": 0.97,
+  "score": 1.03,
   "check": true
  },
  {
@@ -133,6 +142,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bergera_koenigii_Curry_leaf_tree.jpg",
   "score": 0.8,
   "check": true
+ },
+ {
+  "k": "drumstick",
+  "title": "Seeds of Moringa oleifera.jpg",
+  "artist": "Lionel Allorge",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seeds_of_Moringa_oleifera.jpg",
+  "score": 4.6,
+  "check": false
  },
  {
   "k": "garlic",
@@ -181,12 +199,12 @@
  },
  {
   "k": "okra",
-  "title": "Dried Okra Pods.jpg",
-  "artist": "Uthman salma",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dried_Okra_Pods.jpg",
-  "score": 0.98,
-  "check": true
+  "title": "Abelmoschus esculentus MHNT.BOT.2024.31.22.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abelmoschus_esculentus_MHNT.BOT.2024.31.22.jpg",
+  "score": 3.7,
+  "check": false
  },
  {
   "k": "onion",
@@ -271,11 +289,11 @@
  },
  {
   "k": "tomato",
-  "title": "Cherry-Tomatoes-in-Pack.jpg",
-  "artist": "Evan-Amos",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cherry-Tomatoes-in-Pack.jpg",
-  "score": 3.7,
+  "title": "Tomatoes plain and sliced.jpg",
+  "artist": "© 2005 User:FoeNyx",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomatoes_plain_and_sliced.jpg",
+  "score": 5.25,
   "check": false
  }
 ]
