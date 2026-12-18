@@ -405,6 +405,8 @@ function vPrice(){
   const trips=tripTotals().slice(0,8);const maxT=Math.max(1,...trips.map(t=>t[1]));
   const vCount={};for(const p of S.prices)if(p.v)vCount[p.v]=(vCount[p.v]||0)+1;
   return `<style>
+.uzlink{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tur2);color:light-dark(#4a3600,#ffd77a);border-radius:16px;padding:12px 14px;margin-bottom:14px;text-decoration:none;min-height:56px}
+.uzlink b{font-size:16px}
 .trips{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:14px}
 .trip{display:grid;grid-template-columns:64px minmax(0,1fr) 76px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
 .trip i{display:block;height:14px;border-radius:7px;background:var(--leaf)}.trip:first-child i{background:var(--tom)}
@@ -429,6 +431,7 @@ table.uzt{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 textarea{width:100%;min-height:90px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px;font:14px/1.4 monospace;color:inherit}
 </style>
 <h2>விலை நிலவரம்<small>Prices · this week vs last week</small></h2>
+<a class="uzlink" href="https://www.commodityonline.com/mandi/tamil-nadu/coimbatore/sulur-uzhavar-sandhai" target="_blank" rel="noopener"><span><b>உழவர் சந்தை இன்றைய விலை</b><br>Sulur Uzhavar Sandhai · today's prices</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 ${trips.length?`<div class="trips"><b>செலவு · Spend per trip</b>${trips.map(([d,t])=>`<div class="trip"><span>${fmt(d)}</span><i style="width:${t/maxT*100}%"></i><b>${rs(t)}</b></div>`).join('')}</div>`:''}
 ${rows.length?`<ul class="pl">${rows.map(({k,s})=>{const it=info(k,s.last.n),l=s.last,p=s.prev,u=UNITS[l.u].en;
   const ch=p?l.p-p.p:null,pc=p&&p.p?Math.round(ch/p.p*100):0;
