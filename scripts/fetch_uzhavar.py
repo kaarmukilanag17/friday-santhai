@@ -15,6 +15,10 @@ SAMPLE_KEY = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b"
 RES = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
 MARKET = re.compile(r"sulur", re.I)
 
+# Switched off: data.gov.in refuses GitHub's servers (502 / time-outs), so each run only wasted ~15 minutes.
+# The app links to Commodity Online's Sulur Uzhavar Sandhai page instead. Delete these two lines to try again.
+print("uzhavar price fetch is switched off"); sys.exit(0)
+
 if not KEY:
     print("DATA_GOV_KEY not set; using the public sample key")
     KEY = SAMPLE_KEY
