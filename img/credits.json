@@ -9,6 +9,15 @@
   "check": true
  },
  {
+  "k": "apple",
+  "title": "Tastee-Candy-Apple-Red-Caramel-wPeanuts.jpg",
+  "artist": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tastee-Candy-Apple-Red-Caramel-wPeanuts.jpg",
+  "score": 5.27,
+  "check": false
+ },
+ {
   "k": "arai",
   "title": "Amarant burizony.jpg",
   "artist": "Luděk Kovář – ludek@kovar.biz",
@@ -225,12 +234,30 @@
   "check": false
  },
  {
+  "k": "guava",
+  "title": "Guava fruit.jpg",
+  "artist": "Amada44",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Guava_fruit.jpg",
+  "score": 5.33,
+  "check": false
+ },
+ {
   "k": "lemon",
   "title": "Limes with halves.jpg",
   "artist": "Jiafei Slay Queen",
   "license": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:Limes_with_halves.jpg",
   "score": 5.14,
+  "check": false
+ },
+ {
+  "k": "mango",
+  "title": "Mango on a white background.png",
+  "artist": "Ninjatacoshell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mango_on_a_white_background.png",
+  "score": 5.45,
   "check": false
  },
  {
@@ -388,12 +415,12 @@
  },
  {
   "k": "sathukudi",
-  "title": "Limonette de Marrakech 2.jpg",
-  "artist": "Jpbrigand",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Limonette_de_Marrakech_2.jpg",
-  "score": 3.2,
-  "check": false
+  "title": "Stacked green sweet limes (mosambi) on Lucknow fruit vendor cart.jpg",
+  "artist": "Gkm563",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stacked_green_sweet_limes_(mosambi)_on_Lucknow_fruit_vendor_cart.jpg",
+  "score": 1.18,
+  "check": true
  },
  {
   "k": "shallot",
