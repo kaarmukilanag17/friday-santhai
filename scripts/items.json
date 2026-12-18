@@ -1,0 +1,497 @@
+{
+"tomato": {
+"q": [
+"Tomatoes on white background",
+"tomato isolated",
+"tomatoes"
+],
+"re": "^tomato",
+"ex": null
+},
+"onion": {
+"q": [
+"red onion isolated",
+"onions white background",
+"red onion"
+],
+"re": "^onion",
+"ex": "green|small|shallot|seed"
+},
+"shallot": {
+"q": [
+"shallots isolated",
+"shallot white background",
+"small onion shallots"
+],
+"re": "small onion|shallot|^onion.*small",
+"ex": "green"
+},
+"brinjal": {
+"q": [
+"eggplant white background",
+"brinjal",
+"aubergine isolated"
+],
+"re": "brinjal|eggplant",
+"ex": null
+},
+"okra": {
+"q": [
+"okra white background",
+"okra isolated",
+"okra pods"
+],
+"re": "bhindi|ladies|okra",
+"ex": null
+},
+"beans": {
+"q": [
+"green beans white background",
+"green beans isolated",
+"french beans"
+],
+"re": "^beans",
+"ex": null
+},
+"avarai": {
+"q": [
+"Lablab purpureus pods",
+"hyacinth bean pods",
+"broad beans pods"
+],
+"re": "indian beans|avarai|lab ?lab|seam|broad ?bean",
+"ex": null
+},
+"cluster": {
+"q": [
+"cluster beans",
+"Cyamopsis tetragonoloba pods",
+"guar beans"
+],
+"re": "cluster",
+"ex": null
+},
+"drumstick": {
+"q": [
+"Moringa oleifera pods",
+"drumstick vegetable",
+"moringa pods"
+],
+"re": "drumstick",
+"ex": null
+},
+"bitter": {
+"q": [
+"bitter gourd white background",
+"Momordica charantia fruit",
+"bitter melon isolated"
+],
+"re": "bitter",
+"ex": null
+},
+"ridge": {
+"q": [
+"ridge gourd",
+"Luffa acutangula fruit",
+"luffa vegetable"
+],
+"re": "ridge",
+"ex": null
+},
+"snake": {
+"q": [
+"snake gourd",
+"Trichosanthes cucumerina fruit",
+"snake gourd vegetable"
+],
+"re": "snake",
+"ex": null
+},
+"bottle": {
+"q": [
+"bottle gourd",
+"Lagenaria siceraria fruit",
+"calabash vegetable"
+],
+"re": "bottle",
+"ex": null
+},
+"chowchow": {
+"q": [
+"chayote white background",
+"chayote isolated",
+"Sechium edule fruit"
+],
+"re": "chow|chayote",
+"ex": null
+},
+"ash": {
+"q": [
+"ash gourd",
+"Benincasa hispida fruit",
+"winter melon"
+],
+"re": "ash ?gourd|white pumpkin",
+"ex": null
+},
+"pumpkin": {
+"q": [
+"pumpkin white background",
+"pumpkin isolated",
+"pumpkin"
+],
+"re": "pumpkin",
+"ex": "white"
+},
+"cabbage": {
+"q": [
+"cabbage white background",
+"cabbage isolated",
+"white cabbage"
+],
+"re": "cabbage",
+"ex": null
+},
+"cauli": {
+"q": [
+"cauliflower white background",
+"cauliflower isolated",
+"cauliflower"
+],
+"re": "cauliflower",
+"ex": null
+},
+"cucumber": {
+"q": [
+"cucumber white background",
+"cucumber isolated",
+"cucumbers"
+],
+"re": "cucumb",
+"ex": null
+},
+"capsicum": {
+"q": [
+"green bell pepper white background",
+"green capsicum",
+"green bell pepper isolated"
+],
+"re": "capsicum",
+"ex": null
+},
+"chilli": {
+"q": [
+"green chili peppers white background",
+"green chilies isolated",
+"green chilli"
+],
+"re": "green chilli|green chili",
+"ex": null
+},
+"rawbanana": {
+"q": [
+"green plantain isolated",
+"raw banana",
+"green plantains"
+],
+"re": "banana.*green|raw banana|plantain",
+"ex": null
+},
+"lemon": {
+"q": [
+"lime fruit white background",
+"limes isolated",
+"lime fruit"
+],
+"re": "lemon|^lime",
+"ex": "sweet"
+},
+"garlic": {
+"q": [
+"garlic white background",
+"garlic bulb isolated",
+"garlic bulbs"
+],
+"re": "garlic",
+"ex": null
+},
+"corn": {
+"q": [
+"corn cob white background",
+"corn on the cob isolated",
+"maize cob"
+],
+"re": "maize|corn",
+"ex": null
+},
+"peas": {
+"q": [
+"pea pods white background",
+"green peas pods isolated",
+"pea pods"
+],
+"re": "peas",
+"ex": null
+},
+"mushroom": {
+"q": [
+"button mushrooms white background",
+"white mushrooms isolated",
+"button mushroom"
+],
+"re": "mushroom",
+"ex": null
+},
+"coriander": {
+"q": [
+"coriander leaves white background",
+"cilantro isolated",
+"coriander bunch"
+],
+"re": "coriander",
+"ex": null
+},
+"curry": {
+"q": [
+"curry leaves",
+"Murraya koenigii leaves",
+"curry leaf"
+],
+"re": "curry",
+"ex": null
+},
+"mint": {
+"q": [
+"mint leaves white background",
+"mint isolated",
+"mint bunch"
+],
+"re": "mint|pudina",
+"ex": null
+},
+"arai": {
+"q": [
+"Amaranthus leaves vegetable",
+"amaranth greens",
+"Amaranthus dubius"
+],
+"re": "amaranth",
+"ex": null
+},
+"siru": {
+"q": [
+"Amaranthus blitum leaves",
+"amaranth leaves bunch",
+"Amaranthus tricolor leaves"
+],
+"re": "amaranth",
+"ex": null
+},
+"mulai": {
+"q": [
+"Amaranthus tricolor",
+"amaranth microgreens",
+"amaranth sprouts"
+],
+"re": "amaranth",
+"ex": null
+},
+"palak": {
+"q": [
+"spinach white background",
+"spinach leaves isolated",
+"spinach bunch"
+],
+"re": "palak|spinach",
+"ex": null
+},
+"murungaikeerai": {
+"q": [
+"Moringa oleifera leaves",
+"moringa leaves",
+"drumstick leaves"
+],
+"re": "drumstick leaves|moringa leaves",
+"ex": null
+},
+"agathi": {
+"q": [
+"Sesbania grandiflora leaves",
+"agathi",
+"Sesbania grandiflora"
+],
+"re": "agathi|sesbania",
+"ex": null
+},
+"ponnanganni": {
+"q": [
+"Alternanthera sessilis",
+"ponnanganni",
+"sessile joyweed"
+],
+"re": "ponnanganni|alternanthera",
+"ex": null
+},
+"potato": {
+"q": [
+"potatoes white background",
+"potato isolated",
+"potatoes"
+],
+"re": "potato",
+"ex": "sweet"
+},
+"carrot": {
+"q": [
+"carrots white background",
+"carrot isolated",
+"carrots"
+],
+"re": "carrot",
+"ex": null
+},
+"beetroot": {
+"q": [
+"beetroot white background",
+"beetroot isolated",
+"beet root vegetable"
+],
+"re": "beet",
+"ex": null
+},
+"radish": {
+"q": [
+"white radish daikon isolated",
+"daikon white background",
+"white radish"
+],
+"re": "rad+ish",
+"ex": null
+},
+"ginger": {
+"q": [
+"ginger root white background",
+"ginger root isolated",
+"ginger rhizome"
+],
+"re": "ginger",
+"ex": null
+},
+"yam": {
+"q": [
+"elephant foot yam",
+"Amorphophallus paeoniifolius corm",
+"suran yam"
+],
+"re": "yam|suran",
+"ex": "sweet"
+},
+"sweetpotato": {
+"q": [
+"sweet potato white background",
+"sweet potatoes isolated",
+"sweet potato"
+],
+"re": "sweet potato",
+"ex": null
+},
+"tapioca": {
+"q": [
+"cassava root white background",
+"cassava roots isolated",
+"cassava tubers"
+],
+"re": "tapioca|cassava",
+"ex": null
+},
+"banana": {
+"q": [
+"bananas white background",
+"banana bunch isolated",
+"bananas"
+],
+"re": "^banana",
+"ex": "green|red|raw"
+},
+"redbanana": {
+"q": [
+"red banana",
+"red dacca banana",
+"red bananas"
+],
+"re": "red banana|banana.*red",
+"ex": null
+},
+"mango": {
+"q": [
+"mango white background",
+"mango isolated",
+"mango fruit"
+],
+"re": "mango",
+"ex": "raw|green"
+},
+"apple": {
+"q": [
+"red apple white background",
+"apple isolated",
+"red apple"
+],
+"re": "^apple",
+"ex": null
+},
+"orange": {
+"q": [
+"orange fruit white background",
+"orange isolated",
+"oranges"
+],
+"re": "^orange",
+"ex": null
+},
+"sathukudi": {
+"q": [
+"sweet lime mosambi",
+"Citrus limetta fruit",
+"mosambi"
+],
+"re": "mosambi|sweet lime",
+"ex": null
+},
+"guava": {
+"q": [
+"guava white background",
+"guava isolated",
+"guava fruit"
+],
+"re": "guava",
+"ex": null
+},
+"grapes": {
+"q": [
+"grapes white background",
+"grapes isolated",
+"black grapes"
+],
+"re": "grape",
+"ex": null
+},
+"pomegranate": {
+"q": [
+"pomegranate white background",
+"pomegranate isolated",
+"pomegranate fruit"
+],
+"re": "pomegranate",
+"ex": null
+},
+"amla": {
+"q": [
+"Phyllanthus emblica fruit",
+"indian gooseberry amla",
+"amla fruit"
+],
+"re": "amla|nelli|gooseberry",
+"ex": null
+}
+}

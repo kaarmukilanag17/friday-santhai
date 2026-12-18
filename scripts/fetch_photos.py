@@ -1,0 +1,203 @@
+"""Find a freely licensed photo for each item on Wikimedia Commons, cut it out and
+place it on a clean white square. Writes img/<key>.webp, img/credits.json and
+img/review.jpg (a contact sheet for checking).
+
+Only public domain, CC0, CC BY and CC BY-SA photos are used.
+To force a specific photo, put {"key": "File:Exact name.jpg"} in scripts/photo_overrides.json.
+To skip an item (keep the drawing), put {"key": null}.
+"""
+import io, json, re, sys, time, html
+from pathlib import Path
+import requests
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+ITEMS = json.loads((ROOT / "scripts/items.json").read_text())
+OVR = json.loads((ROOT / "scripts/photo_overrides.json").read_text() or "{}")
+OUT = ROOT / "img"
+OUT.mkdir(exist_ok=True)
+API = "https://commons.wikimedia.org/w/api.php"
+S = requests.Session()
+S.headers["User-Agent"] = "FridaySanthaiApp/1.0 (personal grocery app; github.com) python-requests"
+ONLY = set(sys.argv[1:])  # optional: only these keys
+
+OK_LIC = re.compile(r"^(cc0|public domain|pd|cc[- ]by([- ]sa)?[- ]?\d)", re.I)
+BAD_LIC = re.compile(r"\bnc\b|\bnd\b|-nc|-nd", re.I)
+
+
+def api(**p):
+    p.update(format="json", formatversion=2)
+    for i in range(4):
+        r = S.get(API, params=p, timeout=60)
+        if r.status_code == 200:
+            return r.json()
+        time.sleep(3 * (i + 1))
+    r.raise_for_status()
+
+
+def strip(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def info_props():
+    return dict(prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth=1024,
+                iiextmetadatafilter="LicenseShortName|Artist|Credit|ImageDescription")
+
+
+def candidates(q):
+    if q.startswith("Category:"):
+        d = api(action="query", generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=30, **info_props())
+    else:
+        d = api(action="query", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=15, **info_props())
+    return (d.get("query") or {}).get("pages") or []
+
+
+def by_title(t):
+    d = api(action="query", titles=t, **info_props())
+    return (d.get("query") or {}).get("pages") or []
+
+
+def lic_ok(p):
+    ii = (p.get("imageinfo") or [{}])[0]
+    if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+        return None
+    m = ii.get("extmetadata") or {}
+    lic = strip((m.get("LicenseShortName") or {}).get("value"))
+    if not lic or BAD_LIC.search(lic) or not OK_LIC.search(lic):
+        return None
+    if ii.get("width", 0) < 400:
+        return None
+    return dict(title=p["title"], lic=lic, artist=strip((m.get("Artist") or {}).get("value"))[:120] or "Unknown",
+                url=ii.get("thumburl") or ii.get("url"), page=ii.get("descriptionurl"))
+
+
+def get_img(url):
+    for i in range(3):
+        r = S.get(url, timeout=90)
+        if r.status_code == 200:
+            return Image.open(io.BytesIO(r.content)).convert("RGB")
+        time.sleep(3 * (i + 1))
+    return None
+
+
+def score(im, title, words):
+    w, h = im.size
+    sm = im.resize((120, int(120 * h / w) or 1)).convert("L")
+    sw, sh = sm.size
+    px = sm.load()
+    border = [px[x, y] for x in range(sw) for y in (0, 1, sh - 2, sh - 1)] + \
+             [px[x, y] for y in range(sh) for x in (0, 1, sw - 2, sw - 1)]
+    white = sum(v > 228 for v in border) / len(border)
+    allpx = list(sm.getdata())
+    cover = sum(v < 228 for v in allpx) / len(allpx)
+    cov_ok = 1.0 if 0.12 < cover < 0.75 else 0.4
+    t = title.lower()
+    tw = sum(1 for x in words if x in t) / max(1, len(words))
+    bad = 0.6 if re.search(r"plant|tree|flower|field|market|dish|curry|recipe|leaf spot|disease|seed", t) else 0
+    return white * 2.2 + cov_ok + tw - bad, white
+
+
+_rembg = None
+
+
+def cutout(im):
+    global _rembg
+    if _rembg is None:
+        from rembg import new_session, remove
+        _rembg = (new_session("isnet-general-use"), remove)
+    sess, remove = _rembg
+    im = im.copy()
+    im.thumbnail((1024, 1024))
+    return remove(im, session=sess)
+
+
+def compose(rgba, size=384):
+    bb = rgba.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()
+    if bb:
+        rgba = rgba.crop(bb)
+    fit = int(size * 0.80)
+    rgba.thumbnail((fit, fit), Image.LANCZOS)
+    canvas = Image.new("RGB", (size, size), "white")
+    w, h = rgba.size
+    x, y = (size - w) // 2, (size - h) // 2 - int(size * 0.02)
+    sh = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(sh)
+    d.ellipse([x + w * 0.12, y + h - h * 0.05, x + w * 0.88, y + h + size * 0.05], fill=70)
+    sh = sh.filter(ImageFilter.GaussianBlur(size * 0.03))
+    canvas.paste(Image.new("RGB", (size, size), (150, 150, 150)), (0, 0), sh)
+    canvas.paste(rgba, (x, y), rgba)
+    return canvas
+
+
+def main():
+    credits_path = OUT / "credits.json"
+    credits = {c["k"]: c for c in json.loads(credits_path.read_text())} if credits_path.exists() else {}
+    for k, it in ITEMS.items():
+        if ONLY and k not in ONLY:
+            continue
+        if k in OVR and OVR[k] is None:
+            credits.pop(k, None)
+            (OUT / f"{k}.webp").unlink(missing_ok=True)
+            print(k, "skipped by override")
+            continue
+        if not ONLY and k not in OVR and k in credits and (OUT / f"{k}.webp").exists():
+            continue  # already done
+        words = [w for w in re.findall(r"[a-z]+", " ".join(it["q"]).lower()) if len(w) > 3]
+        pool = {}
+        try:
+            if k in OVR:
+                for p in by_title(OVR[k]):
+                    c = lic_ok(p)
+                    if c:
+                        pool[c["title"]] = c
+            else:
+                for q in it["q"]:
+                    for p in candidates(q):
+                        c = lic_ok(p)
+                        if c:
+                            pool.setdefault(c["title"], c)
+        except Exception as e:
+            print(k, "search failed", e)
+            continue
+        best = None
+        for c in list(pool.values())[:24]:
+            im = get_img(c["url"])
+            if im is None:
+                continue
+            s, white = score(im, c["title"], words)
+            if k in OVR:
+                s += 100
+            if not best or s > best[0]:
+                best = (s, white, c, im)
+        if not best:
+            print(k, "NO PHOTO FOUND")
+            continue
+        s, white, c, im = best
+        try:
+            out = compose(cutout(im))
+        except Exception as e:
+            print(k, "cutout failed", e)
+            continue
+        out.save(OUT / f"{k}.webp", "WEBP", quality=82, method=6)
+        credits[k] = dict(k=k, title=c["title"].replace("File:", ""), artist=c["artist"], license=c["lic"],
+                          page=c["page"], score=round(s, 2), check=white < 0.35 and k not in OVR)
+        print(k, "->", c["title"], c["lic"], round(s, 2))
+        credits_path.write_text(json.dumps(sorted(credits.values(), key=lambda x: x["k"]), ensure_ascii=False, indent=1))
+
+    # contact sheet for review
+    keys = [k for k in ITEMS if (OUT / f"{k}.webp").exists()]
+    cols, cell = 8, 160
+    rows = (len(keys) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cell, rows * (cell + 22)), (235, 235, 235))
+    d = ImageDraw.Draw(sheet)
+    for i, k in enumerate(keys):
+        t = Image.open(OUT / f"{k}.webp").resize((cell - 6, cell - 6))
+        x, y = (i % cols) * cell, (i // cols) * (cell + 22)
+        sheet.paste(t, (x + 3, y + 3))
+        d.text((x + 6, y + cell), k + (" (check)" if credits.get(k, {}).get("check") else ""), fill=(20, 20, 20))
+    sheet.save(OUT / "review.jpg", quality=80)
+    print("done:", len(keys), "photos")
+
+
+if __name__ == "__main__":
+    main()
