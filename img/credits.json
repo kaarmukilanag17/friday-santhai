@@ -45,6 +45,24 @@
   "check": false
  },
  {
+  "k": "capsicum",
+  "title": "Green-Bell-Pepper.jpg",
+  "artist": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Green-Bell-Pepper.jpg",
+  "score": 3.84,
+  "check": false
+ },
+ {
+  "k": "chilli",
+  "title": "Green chillies variety.jpg",
+  "artist": "Medhi jyoti",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_chillies_variety.jpg",
+  "score": 1.01,
+  "check": true
+ },
+ {
   "k": "cluster",
   "title": "Cyamopsis tetragonoloba (guar, cluster bean) (SaatPilot).jpg",
   "artist": "Steffen Bauer SaatPilot",
@@ -54,6 +72,15 @@
   "check": true
  },
  {
+  "k": "corn",
+  "title": "Zea mays 'arc en ciel inca' MHNT.BOT.2015.34.2.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zea_mays_%27arc_en_ciel_inca%27_MHNT.BOT.2015.34.2.jpg",
+  "score": 3.2,
+  "check": false
+ },
+ {
   "k": "cucumber",
   "title": "Greek yoghurt cucumbers garlic.jpg",
   "artist": "Nikodem Nijaki",
@@ -61,6 +88,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:Greek_yoghurt_cucumbers_garlic.jpg",
   "score": 3.14,
   "check": false
+ },
+ {
+  "k": "garlic",
+  "title": "Opened garlic bulb with garlic clove.jpg",
+  "artist": "Dubravko Sorić SoraZG on Flickr",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg",
+  "score": 3.7,
+  "check": false
+ },
+ {
+  "k": "mushroom",
+  "title": "Holwaya mucida.Mushrooms of Russia.jpg",
+  "artist": "Nikolay Kashpor",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Holwaya_mucida.Mushrooms_of_Russia.jpg",
+  "score": 0.74,
+  "check": true
  },
  {
   "k": "okra",
@@ -88,6 +133,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pumpkin-Pie-Slice.jpg",
   "score": 3.7,
   "check": false
+ },
+ {
+  "k": "rawbanana",
+  "title": "Green raw bananas - Overexposed.jpg",
+  "artist": "Vitaium",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_raw_bananas_-_Overexposed.jpg",
+  "score": 1.06,
+  "check": true
  },
  {
   "k": "shallot",
