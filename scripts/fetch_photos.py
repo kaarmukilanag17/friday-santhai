@@ -176,10 +176,16 @@ def main():
         pool = {}
         try:
             if k in OVR:
-                for p in by_title(OVR[k]):
-                    c = lic_ok(p)
-                    if c:
-                        pool[c["title"]] = c
+                titles = OVR[k] if isinstance(OVR[k], list) else [OVR[k]]
+                for ti in titles:
+                    q = ti if ti.startswith(("File:", "Category:")) else "File:" + ti
+                    found = candidates(q) if q.startswith("Category:") else by_title(q)
+                    for p in found:
+                        c = lic_ok(p)
+                        if c:
+                            pool.setdefault(c["title"], c)
+                    if pool and not q.startswith("Category:"):
+                        break
             else:
                 t = TERM.get(k, k)
                 qs = [f'deepcat:"{cat}" {t}' for cat in WHITE_SETS] + it["q"]
@@ -212,6 +218,10 @@ def main():
                 best = (s, white, c, im)
         if not best:
             print(k, "NO PHOTO FOUND")
+            if k in OVR:  # a forced choice failed: fall back to the drawing rather than keep a wrong photo
+                credits.pop(k, None)
+                (OUT / f"{k}.webp").unlink(missing_ok=True)
+                credits_path.write_text(json.dumps(sorted(credits.values(), key=lambda x: x["k"]), ensure_ascii=False, indent=1))
             continue
         s, white, c, im = best
         try:
