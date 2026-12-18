@@ -36,6 +36,15 @@
   "check": false
  },
  {
+  "k": "banana",
+  "title": "Bananas Bananen Protein.jpg",
+  "artist": "Serife Gerenschier",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bananas_Bananen_Protein.jpg",
+  "score": 5.2,
+  "check": false
+ },
+ {
   "k": "beans",
   "title": "Lima beans (1).jpg",
   "artist": "Renee Comet (Photographer)",
@@ -198,6 +207,15 @@
   "check": false
  },
  {
+  "k": "ginger",
+  "title": "Dough-Donut-Lemon-Ginger.jpg",
+  "artist": "Evan-Amos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Dough-Donut-Lemon-Ginger.jpg",
+  "score": 5.1,
+  "check": false
+ },
+ {
   "k": "grapes",
   "title": "Trompe l’œil still life with a bunch of white and black grapes (by Vicomtesse Iphigénie Decaux, née Milet de Mureau).jpg",
   "artist": "Iphigénie Decaux-Milet-Moreau",
@@ -338,7 +356,7 @@
   "artist": "Sanjay Acharya",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:White_Radish_Seeds.jpg",
-  "score": 3.16,
+  "score": 4.6,
   "check": false
  },
  {
@@ -405,6 +423,24 @@
   "check": true
  },
  {
+  "k": "sweetpotato",
+  "title": "Sweet potato flaky pastry.jpg",
+  "artist": "Laitr Keiows",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sweet_potato_flaky_pastry.jpg",
+  "score": 5.32,
+  "check": false
+ },
+ {
+  "k": "tapioca",
+  "title": "Manihot esculenta MHNT.BOT.2004.0.508.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Manihot_esculenta_MHNT.BOT.2004.0.508.jpg",
+  "score": 3.7,
+  "check": false
+ },
+ {
   "k": "tomato",
   "title": "Tomatoes plain and sliced.jpg",
   "artist": "© 2005 User:FoeNyx",
@@ -412,5 +448,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tomatoes_plain_and_sliced.jpg",
   "score": 5.25,
   "check": false
+ },
+ {
+  "k": "yam",
+  "title": "Elephant Foot Yam Curry with Shrimps- Amorphophallus paeoniifolius.jpg",
+  "artist": "Aseedtolife",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephant_Foot_Yam_Curry_with_Shrimps-_Amorphophallus_paeoniifolius.jpg",
+  "score": 1.18,
+  "check": true
  }
 ]
