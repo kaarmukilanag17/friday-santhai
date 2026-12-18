@@ -1,5 +1,14 @@
 [
  {
+  "k": "ash",
+  "title": "Ash Gourd (benincasa pruriens) at Pogallapalli village in Andhra Pradesh.jpg",
+  "artist": "Adityamadhav83",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ash_Gourd_(benincasa_pruriens)_at_Pogallapalli_village_in_Andhra_Pradesh.jpg",
+  "score": 0.94,
+  "check": true
+ },
+ {
   "k": "avarai",
   "title": "Lablab purpureus (hyacinth bean), view 2 (SaatPilot).jpg",
   "artist": "Steffen Bauer SaatPilot",
@@ -9,12 +18,48 @@
   "check": true
  },
  {
+  "k": "bitter",
+  "title": "Tonkatsu Narikura (54252881048).jpg",
+  "artist": "Dale Cruse from San Francisco, CA, USA",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tonkatsu_Narikura_(54252881048).jpg",
+  "score": 0.4,
+  "check": true
+ },
+ {
+  "k": "bottle",
+  "title": "Lagenaria siceraria baby fruit.jpeg",
+  "artist": "— TBhagat (talk)",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagenaria_siceraria_baby_fruit.jpeg",
+  "score": 0.83,
+  "check": true
+ },
+ {
   "k": "brinjal",
   "title": "Aubergine.jpg",
   "artist": "Horst Frank",
   "license": "CC BY-SA 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Aubergine.jpg",
   "score": 3.37,
+  "check": false
+ },
+ {
+  "k": "cluster",
+  "title": "Cyamopsis tetragonoloba (guar, cluster bean) (SaatPilot).jpg",
+  "artist": "Steffen Bauer SaatPilot",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cyamopsis_tetragonoloba_(guar,_cluster_bean)_(SaatPilot).jpg",
+  "score": 0.97,
+  "check": true
+ },
+ {
+  "k": "cucumber",
+  "title": "Greek yoghurt cucumbers garlic.jpg",
+  "artist": "Nikodem Nijaki",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Greek_yoghurt_cucumbers_garlic.jpg",
+  "score": 3.14,
   "check": false
  },
  {
@@ -33,6 +78,15 @@
   "license": "CC BY 2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Three_onions_on_white_background.jpg",
   "score": 4.03,
+  "check": false
+ },
+ {
+  "k": "pumpkin",
+  "title": "Pumpkin-Pie-Slice.jpg",
+  "artist": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin-Pie-Slice.jpg",
+  "score": 3.7,
   "check": false
  },
  {
