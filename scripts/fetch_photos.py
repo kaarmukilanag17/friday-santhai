@@ -14,6 +14,21 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 ITEMS = json.loads((ROOT / "scripts/items.json").read_text())
 OVR = json.loads((ROOT / "scripts/photo_overrides.json").read_text() or "{}")
+REDO_P = ROOT / "scripts/redo.json"
+REDO = set(json.loads(REDO_P.read_text())) if REDO_P.exists() else set()
+# plain search word per item, used inside the white-background collections
+TERM = {"tomato": "tomato", "onion": "onion", "shallot": "shallot", "brinjal": "eggplant", "okra": "okra",
+        "beans": "green beans", "avarai": "lablab", "cluster": "guar", "drumstick": "moringa", "bitter": "bitter melon",
+        "ridge": "luffa", "snake": "snake gourd", "bottle": "bottle gourd", "chowchow": "chayote", "ash": "winter melon",
+        "pumpkin": "pumpkin", "cabbage": "cabbage", "cauli": "cauliflower", "cucumber": "cucumber", "capsicum": "green pepper",
+        "chilli": "chili", "rawbanana": "plantain", "lemon": "lime", "garlic": "garlic", "corn": "corn", "peas": "pea pod",
+        "mushroom": "mushroom", "coriander": "coriander", "curry": "curry leaves", "mint": "mint", "arai": "amaranth",
+        "siru": "amaranth", "mulai": "amaranth", "palak": "spinach", "murungaikeerai": "moringa", "agathi": "sesbania",
+        "ponnanganni": "alternanthera", "potato": "potato", "carrot": "carrot", "beetroot": "beetroot", "radish": "daikon",
+        "ginger": "ginger", "yam": "amorphophallus", "sweetpotato": "sweet potato", "tapioca": "cassava", "banana": "banana",
+        "redbanana": "red banana", "mango": "mango", "apple": "apple", "orange": "orange", "sathukudi": "sweet lime",
+        "guava": "guava", "grapes": "grapes", "pomegranate": "pomegranate", "amla": "phyllanthus emblica"}
+WHITE_SETS = ["Food on white background", "Plants on white background", "Fruits on white background"]
 OUT = ROOT / "img"
 OUT.mkdir(exist_ok=True)
 API = "https://commons.wikimedia.org/w/api.php"
@@ -95,7 +110,11 @@ def score(im, title, words):
     cov_ok = 1.0 if 0.12 < cover < 0.75 else 0.4
     t = title.lower()
     tw = sum(1 for x in words if x in t) / max(1, len(words))
-    bad = 0.6 if re.search(r"plant|tree|flower|field|market|dish|curry|recipe|leaf spot|disease|seed", t) else 0
+    bad = 0.6 if re.search(r"plant|tree|flower|field|market|dish|recipe|leaf spot|disease|seed", t) else 0
+    if re.search(r"\bpie\b|dried|\bdry\b|pack|cake|cooked|soup|juice|powder|chips|pickle|fried|candied|jam|bread|salad|\bnut", t):
+        bad += 3
+    if tw == 0:
+        bad += 1
     return white * 2.2 + cov_ok + tw - bad, white
 
 
@@ -151,7 +170,7 @@ def main():
             (OUT / f"{k}.webp").unlink(missing_ok=True)
             print(k, "skipped by override")
             continue
-        if not ONLY and k not in OVR and k in credits and (OUT / f"{k}.webp").exists():
+        if not ONLY and k not in OVR and k not in REDO and k in credits and (OUT / f"{k}.webp").exists():
             continue  # already done
         words = [w for w in re.findall(r"[a-z]+", " ".join(it["q"]).lower()) if len(w) > 3]
         pool = {}
@@ -162,11 +181,20 @@ def main():
                     if c:
                         pool[c["title"]] = c
             else:
-                for q in it["q"]:
-                    for p in candidates(q):
+                t = TERM.get(k, k)
+                qs = [f'deepcat:"{cat}" {t}' for cat in WHITE_SETS] + it["q"]
+                for qi, q in enumerate(qs):
+                    try:
+                        found = candidates(q)
+                    except Exception as e:
+                        print(k, "query failed", q, e)
+                        continue
+                    for p in found:
                         c = lic_ok(p)
                         if c:
+                            c["white_set"] = qi < len(WHITE_SETS)
                             pool.setdefault(c["title"], c)
+                    time.sleep(0.5)
         except Exception as e:
             print(k, "search failed", e)
             continue
@@ -175,7 +203,9 @@ def main():
             im = get_img(c["url"])
             if im is None:
                 continue
-            s, white = score(im, c["title"], words)
+            s, white = score(im, c["title"], words + TERM.get(k, k).split())
+            if c.get("white_set"):
+                s += 1.5
             if k in OVR:
                 s += 100
             if not best or s > best[0]:
