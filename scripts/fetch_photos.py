@@ -242,6 +242,7 @@ def main():
             print("stopping early to stay inside the time limit; run again to continue")
             break
 
+    credits_path.write_text(json.dumps(sorted(credits.values(), key=lambda x: x["k"]), ensure_ascii=False, indent=1))
     # contact sheet for review
     keys = [k for k in ITEMS if (OUT / f"{k}.webp").exists()]
     cols, cell = 8, 160

@@ -1,23 +1,5 @@
 [
  {
-  "k": "amla",
-  "title": "Phyllanthus emblica (Indian gooseberry), close-up of a round pale green fruit on a branch with small leaves (SaatPilot).jpg",
-  "artist": "Steffen Bauer SaatPilot",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Phyllanthus_emblica_(Indian_gooseberry),_close-up_of_a_round_pale_green_fruit_on_a_branch_with_small_leaves_(SaatPilot).jpg",
-  "score": 1.15,
-  "check": true
- },
- {
-  "k": "apple",
-  "title": "Tastee-Candy-Apple-Red-Caramel-wPeanuts.jpg",
-  "artist": "Evan-Amos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tastee-Candy-Apple-Red-Caramel-wPeanuts.jpg",
-  "score": 5.27,
-  "check": false
- },
- {
   "k": "ash",
   "title": "A winter melon, gourd , wax gourd , KyaukFaYonTee.jpg",
   "artist": "GTSPACE",
@@ -279,24 +261,6 @@
   "check": false
  },
  {
-  "k": "sweetpotato",
-  "title": "Sweet potato flaky pastry.jpg",
-  "artist": "Laitr Keiows",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Sweet_potato_flaky_pastry.jpg",
-  "score": 5.32,
-  "check": false
- },
- {
-  "k": "tapioca",
-  "title": "Manihot esculenta MHNT.BOT.2004.0.508.jpg",
-  "artist": "Roger Culos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Manihot_esculenta_MHNT.BOT.2004.0.508.jpg",
-  "score": 3.7,
-  "check": false
- },
- {
   "k": "tomato",
   "title": "Tomatoes plain and sliced.jpg",
   "artist": "© 2005 User:FoeNyx",
@@ -304,14 +268,5 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tomatoes_plain_and_sliced.jpg",
   "score": 5.25,
   "check": false
- },
- {
-  "k": "yam",
-  "title": "Elephant Foot Yam Curry with Shrimps- Amorphophallus paeoniifolius.jpg",
-  "artist": "Aseedtolife",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Elephant_Foot_Yam_Curry_with_Shrimps-_Amorphophallus_paeoniifolius.jpg",
-  "score": 1.18,
-  "check": true
  }
 ]
