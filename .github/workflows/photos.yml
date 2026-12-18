@@ -1,0 +1,38 @@
+name: Build vegetable photos
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/items.json", "scripts/photo_overrides.json", "scripts/fetch_photos.py"]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these items (space separated keys), blank = all missing"
+        required: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow "rembg[cpu]" onnxruntime
+      - run: python scripts/fetch_photos.py ${{ github.event.inputs.only }}
+      - name: Save photos
+        run: |
+          git config user.name "photo-bot"
+          git config user.email "photo-bot@users.noreply.github.com"
+          git pull --rebase || true
+          git add img
+          git diff --cached --quiet || (git commit -m "Vegetable photos" && git push)
+      - name: Republish app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main
