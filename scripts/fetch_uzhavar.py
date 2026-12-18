@@ -1,7 +1,7 @@
 """Fetch today's Sulur Uzhavar Sandhai prices from the government Agmarknet feed on
 data.gov.in and add them to data/uzhavar.json (keeps the last 45 days per item).
 Needs the DATA_GOV_KEY secret (free key from data.gov.in)."""
-import json, os, re, sys, datetime as dt
+import json, os, re, sys, time, datetime as dt
 from pathlib import Path
 import requests
 
@@ -18,31 +18,46 @@ if not KEY:
     sys.exit(0)
 
 
-def fetch(filters):
+def get(params):
+    last = None
+    for attempt in range(4):
+        try:
+            r = requests.get(RES, params=params, timeout=150)
+            r.raise_for_status()
+            return r.json().get("records") or []
+        except Exception as e:
+            last = e
+            print("  retry", attempt + 1, "after:", str(e)[:120], flush=True)
+            time.sleep(10 * (attempt + 1))
+    raise last
+
+
+def fetch(filters, page=100):
     rows, off = [], 0
     while True:
-        p = {"api-key": KEY, "format": "json", "limit": 1000, "offset": off}
+        p = {"api-key": KEY, "format": "json", "limit": page, "offset": off}
         p.update(filters)
-        r = requests.get(RES, params=p, timeout=60)
-        r.raise_for_status()
-        recs = r.json().get("records") or []
+        recs = get(p)
         rows += [{k.lower(): v for k, v in x.items()} for x in recs]
-        if len(recs) < 1000 or off > 20000:
+        print("  got", len(recs), "rows at offset", off, flush=True)
+        if len(recs) < page or off > 20000:
             return rows
-        off += 1000
+        off += page
 
 
 rows = []
-for f in ({"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore"},
+for f in ({"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore", "filters[market]": "Sulur(Uzhavar Sandhai )"},
+          {"filters[state.keyword]": "Tamil Nadu", "filters[district]": "Coimbatore"},
           {"filters[state]": "Tamil Nadu", "filters[district]": "Coimbatore"},
-          {"filters[state.keyword]": "Tamil Nadu"}, {"filters[state]": "Tamil Nadu"}):
+          {"filters[state.keyword]": "Tamil Nadu"}):
     try:
-        rows = [x for x in fetch(f) if MARKET.search(x.get("market", ""))]
+        got = fetch(f)
     except Exception as e:
         print("query failed", f, e)
         continue
-    if rows:
-        break
+    rows = [x for x in got if MARKET.search(x.get("market", ""))]
+    if rows or (got and "filters[district]" in f):
+        break  # the district answered: if Sulur isn't in it, it didn't report today
 
 uz = [x for x in rows if re.search(r"uzhav|ulav", x.get("market", ""), re.I)]
 rows = uz or rows
