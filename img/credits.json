@@ -18,15 +18,6 @@
   "check": false
  },
  {
-  "k": "arai",
-  "title": "Amarant burizony.jpg",
-  "artist": "Luděk Kovář – ludek@kovar.biz",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Amarant_burizony.jpg",
-  "score": 3.52,
-  "check": false
- },
- {
   "k": "ash",
   "title": "A winter melon, gourd , wax gourd , KyaukFaYonTee.jpg",
   "artist": "GTSPACE",
@@ -34,15 +25,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:A_winter_melon,_gourd_,_wax_gourd_,_KyaukFaYonTee.jpg",
   "score": 1.02,
   "check": true
- },
- {
-  "k": "avarai",
-  "title": "Pinto Beans Seeds.jpg",
-  "artist": "Sanjay Acharya",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pinto_Beans_Seeds.jpg",
-  "score": 4.3,
-  "check": false
  },
  {
   "k": "banana",
@@ -55,29 +37,11 @@
  },
  {
   "k": "beans",
-  "title": "Lima beans (1).jpg",
-  "artist": "Renee Comet (Photographer)",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Lima_beans_(1).jpg",
-  "score": 5.06,
-  "check": false
- },
- {
-  "k": "beetroot",
-  "title": "Beetroot2.jpg",
-  "artist": "Tiia Monto",
+  "title": "Phaseolus vulgaris, the common green bean.JPG",
+  "artist": "David Adam Kess",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Beetroot2.jpg",
-  "score": 5.26,
-  "check": false
- },
- {
-  "k": "bitter",
-  "title": "Momordica-charantia-female-flower.jpg",
-  "artist": "NotAnonymous",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Momordica-charantia-female-flower.jpg",
-  "score": 4.25,
+  "page": "https://commons.wikimedia.org/wiki/File:Phaseolus_vulgaris,_the_common_green_bean.JPG",
+  "score": 100.67,
   "check": false
  },
  {
@@ -100,11 +64,11 @@
  },
  {
   "k": "cabbage",
-  "title": "Cabbage-taro 001.jpg",
-  "artist": "Ocdp",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cabbage-taro_001.jpg",
-  "score": 4.9,
+  "title": "Witte kool.jpg",
+  "artist": "Rasbak",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Witte_kool.jpg",
+  "score": 99.4,
   "check": false
  },
  {
@@ -144,42 +108,6 @@
   "check": true
  },
  {
-  "k": "chowchow",
-  "title": "Xanthium strumarium MHNT.BOT.2004.0.213.jpg",
-  "artist": "Roger Culos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Xanthium_strumarium_MHNT.BOT.2004.0.213.jpg",
-  "score": 3.7,
-  "check": false
- },
- {
-  "k": "cluster",
-  "title": "Cyamopsis tetragonoloba (guar, cluster bean) (SaatPilot).jpg",
-  "artist": "Steffen Bauer SaatPilot",
-  "license": "CC BY 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cyamopsis_tetragonoloba_(guar,_cluster_bean)_(SaatPilot).jpg",
-  "score": 1.03,
-  "check": true
- },
- {
-  "k": "coriander",
-  "title": "CACIK (Basil, parsley, coriander).jpg",
-  "artist": "E4024",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:CACIK_(Basil,_parsley,_coriander).jpg",
-  "score": 2.24,
-  "check": true
- },
- {
-  "k": "corn",
-  "title": "Dent Corn 'Oaxacan Green' (Zea mays) MHNT 2.jpg",
-  "artist": "Didier Descouens",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dent_Corn_%27Oaxacan_Green%27_(Zea_mays)_MHNT_2.jpg",
-  "score": 5.13,
-  "check": false
- },
- {
   "k": "cucumber",
   "title": "Greek yoghurt cucumbers garlic.jpg",
   "artist": "Nikodem Nijaki",
@@ -199,11 +127,11 @@
  },
  {
   "k": "drumstick",
-  "title": "Seeds of Moringa oleifera.jpg",
-  "artist": "Lionel Allorge",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Seeds_of_Moringa_oleifera.jpg",
-  "score": 4.6,
+  "title": "Drumsticks or Moringa.jpg",
+  "artist": "Mangosapiens",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Drumsticks_or_Moringa.jpg",
+  "score": 100.91,
   "check": false
  },
  {
@@ -217,11 +145,11 @@
  },
  {
   "k": "ginger",
-  "title": "Dough-Donut-Lemon-Ginger.jpg",
-  "artist": "Evan-Amos",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Dough-Donut-Lemon-Ginger.jpg",
-  "score": 5.1,
+  "title": "Ginger 2.jpg",
+  "artist": "Tiia Monto",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ginger_2.jpg",
+  "score": 103.42,
   "check": false
  },
  {
@@ -261,33 +189,6 @@
   "check": false
  },
  {
-  "k": "mint",
-  "title": "Mentos-Cinnamon-Mints.jpg",
-  "artist": "Evan-Amos",
-  "license": "CC0",
-  "page": "https://commons.wikimedia.org/wiki/File:Mentos-Cinnamon-Mints.jpg",
-  "score": 5.14,
-  "check": false
- },
- {
-  "k": "mulai",
-  "title": "Amarant burizony.jpg",
-  "artist": "Luděk Kovář – ludek@kovar.biz",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Amarant_burizony.jpg",
-  "score": 3.52,
-  "check": false
- },
- {
-  "k": "murungaikeerai",
-  "title": "Seeds of Moringa oleifera.jpg",
-  "artist": "Lionel Allorge",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Seeds_of_Moringa_oleifera.jpg",
-  "score": 4.6,
-  "check": false
- },
- {
   "k": "mushroom",
   "title": "Baby-Port-Mushrooms.jpg",
   "artist": "Evan-Amos",
@@ -298,11 +199,11 @@
  },
  {
   "k": "okra",
-  "title": "Abelmoschus esculentus MHNT.BOT.2024.31.22.jpg",
-  "artist": "Roger Culos",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Abelmoschus_esculentus_MHNT.BOT.2024.31.22.jpg",
-  "score": 3.7,
+  "title": "Okra - Abelmoschus esculentus (Vendakka-ml).jpg",
+  "artist": "Ramesh NG",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Okra_-_Abelmoschus_esculentus_(Vendakka-ml).jpg",
+  "score": 100.9,
   "check": false
  },
  {
@@ -324,15 +225,6 @@
   "check": false
  },
  {
-  "k": "palak",
-  "title": "Spinach pizza.jpg",
-  "artist": "Agnieszka Kwiecień (Nova",
-  "license": "CC BY 2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:Spinach_pizza.jpg",
-  "score": 5.14,
-  "check": false
- },
- {
   "k": "peas",
   "title": "NCI peas in pod.jpg",
   "artist": "Renee Comet (photographer) AV Number: AV-9400-4164",
@@ -351,15 +243,6 @@
   "check": false
  },
  {
-  "k": "ponnanganni",
-  "title": "Alternanthera sessilis (64234).jpg",
-  "artist": "Nativeplants garden",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Alternanthera_sessilis_(64234).jpg",
-  "score": 0.97,
-  "check": true
- },
- {
   "k": "potato",
   "title": "Potato with sprouts.jpg",
   "artist": "ZooFari",
@@ -370,20 +253,11 @@
  },
  {
   "k": "pumpkin",
-  "title": "Chocolate Candies in Pumpkin Pail (5076897960).jpg",
-  "artist": "TheCulinaryGeek from Chicago, USA",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Chocolate_Candies_in_Pumpkin_Pail_(5076897960).jpg",
-  "score": 5.1,
-  "check": false
- },
- {
-  "k": "radish",
-  "title": "White Radish Seeds.jpg",
-  "artist": "Sanjay Acharya",
+  "title": "Indian pumpkin.jpg",
+  "artist": "Christopher J. Fynn",
   "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:White_Radish_Seeds.jpg",
-  "score": 4.6,
+  "page": "https://commons.wikimedia.org/wiki/File:Indian_pumpkin.jpg",
+  "score": 100.97,
   "check": false
  },
  {
@@ -405,15 +279,6 @@
   "check": false
  },
  {
-  "k": "ridge",
-  "title": "Luffa operculata MHNT.BOT.2011.3.93.jpg",
-  "artist": "Roger Culos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Luffa_operculata_MHNT.BOT.2011.3.93.jpg",
-  "score": 5.08,
-  "check": false
- },
- {
   "k": "sathukudi",
   "title": "Stacked green sweet limes (mosambi) on Lucknow fruit vendor cart.jpg",
   "artist": "Gkm563",
@@ -430,24 +295,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Shallots-Whole.jpg",
   "score": 3.58,
   "check": false
- },
- {
-  "k": "siru",
-  "title": "Amarant burizony.jpg",
-  "artist": "Luděk Kovář – ludek@kovar.biz",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Amarant_burizony.jpg",
-  "score": 3.52,
-  "check": false
- },
- {
-  "k": "snake",
-  "title": "Edible immature Lagenaria siceraria fruits, longissima snake gourds.jpg",
-  "artist": "Jim, the Photographer",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Edible_immature_Lagenaria_siceraria_fruits,_longissima_snake_gourds.jpg",
-  "score": 1.14,
-  "check": true
  },
  {
   "k": "sweetpotato",
