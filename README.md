@@ -5,10 +5,10 @@ A free, offline-friendly phone app for the weekly Friday vegetable market (santh
 **Open the app:** https://kaarmukilanag17.github.io/friday-santhai/
 
 <p>
-  <img src="docs/screen-add.svg" width="200" alt="Add screen: tiles of vegetables and fruits with photos, Tamil and English names">
-  <img src="docs/screen-list.svg" width="200" alt="List screen: to-buy list with amounts, last price paid and tick buttons">
-  <img src="docs/screen-home.svg" width="200" alt="At home screen: items sorted by freshness with cook-today warnings">
-  <img src="docs/screen-price.svg" width="200" alt="Prices screen: link to Sulur Uzhavar Sandhai prices and spend per trip">
+  <img src="docs/screen-add.png" width="200" alt="Add screen: tiles of vegetables and fruits with photos, Tamil and English names">
+  <img src="docs/screen-list.png" width="200" alt="List screen: to-buy list with amounts, last price paid and tick buttons">
+  <img src="docs/screen-home.png" width="200" alt="At home screen: items sorted by freshness with cook-today warnings">
+  <img src="docs/screen-price.png" width="200" alt="Prices screen: link to Sulur Uzhavar Sandhai prices and spend per trip">
 </p>
 
 ## What it does
