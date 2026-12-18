@@ -166,7 +166,7 @@ netmelon:(c)=>`<circle cx="32" cy="34" r="24" fill="${c}"/><g stroke="#fff" stro
 custom:(c)=>`<path d="M10 30h44l-6 24H16z" fill="#c98a4a"/><path d="M10 30h44" stroke="#8a5a2a" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#e0442b"/><circle cx="38" cy="22" r="9" fill="#5ea83a"/><circle cx="31" cy="27" r="7" fill="#f4b400"/>`
 };
 let PHOTOS=new Set(),CREDITS=[],UZ=null;
-const svg=(it,cls='')=>PHOTOS.has(it.k)?`<img class="ph" src="img/${it.k}.webp" alt="" loading="lazy">`:`<svg viewBox="0 0 64 64" class="${cls}" aria-hidden="true">${SH[it.sh]?SH[it.sh](...it.c):SH.custom()}</svg>`;
+const svg=(it,cls='')=>PHOTOS.has(it.k)?`<img class="ph" data-k="${esc(it.k)}" src="img/${encodeURIComponent(it.k)}.webp" alt="" loading="lazy">`:`<svg viewBox="0 0 64 64" class="${cls}" aria-hidden="true">${SH[it.sh]?SH[it.sh](...it.c):SH.custom()}</svg>`;
 const uzFor=k=>{const l=UZ&&UZ.prices&&UZ.prices[k];return l&&l.length?l[l.length-1]:null};
 const uzTxt=k=>{const u=uzFor(k);return u?`Uzhavar ${u.d===iso(today())?'today':fmt(u.d)} ₹${u.avg}${u.min!=null&&u.max!=null&&u.min!==u.max?` <span class="uzr">(₹${u.min}–${u.max})</span>`:''}`:''};
 
@@ -268,7 +268,7 @@ const tripTotals=()=>{const t={};for(const p of S.prices)t[p.d]=(t[p.d]||0)+p.p*
 function addToList(k,name){
   const it=info(k,name);
   const ex=S.list.find(x=>x.k===k&&!x.done);
-  if(ex){ex.q=+(ex.q+UNITS[ex.u].step).toFixed(2);toast(`${it.ta} · ${qtyTxt(ex.q,ex.u)}`)}
+  if(ex){toast(`${it.ta} is already on the list`)}
   else{S.list.push({id:uid(),k,n:it.en||name,q:it.q,u:it.u,done:false,t:Date.now()});toast(`${it.ta} ${it.en?'· '+it.en:''} added`)}
   persist();render();
 }
@@ -306,13 +306,14 @@ function vAdd(){
 .tile:active{transform:scale(.96)}
 .tile .pic{width:68px;height:68px;border-radius:50%;background:var(--leaf2);display:grid;place-items:center}
 .tile .pic svg{width:56px;height:56px}
-.tile .ta{font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+.tile .ta{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
 .tile .en{font-size:12.5px;line-height:1.1}
 .tile.on{border-color:var(--leaf);background:var(--leaf2)}
 .tile .badge{position:absolute;top:6px;right:6px;background:var(--leaf);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;font-weight:700}
 .tile.new .pic{background:var(--tur2)}
 </style>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="தேடு · Search: thakkali, tomato…" value="${esc(q)}" aria-label="Search vegetables and fruits"></div>
+<p class="muted" style="margin:0 0 8px">Tap to add · tap again to remove · change amounts on the List tab</p>
 <div class="grps">${GROUPS.map(([k,ta,en])=>`<button class="chip" data-g="${k}" aria-pressed="${grp===k}">${ta}<small>${en}</small></button>`).join('')}</div>
 ${S.basket.length?`<div class="basket"><div><b>வழக்கமான கூடை · Usual basket</b><div class="muted">${S.basket.length} items: ${esc(S.basket.slice(0,5).map(b=>info(b.k,b.n).ta).join(', '))}${S.basket.length>5?'…':''}</div></div><button class="btn main" id="addBasket">Add all</button></div>`:''}
 <div class="grid">${shown.map(x=>{const l=inList(x.k);return `<button class="tile ${l?'on':''}" data-k="${esc(x.k)}"><span class="pic">${svg(x)}</span><span class="ta">${esc(x.ta)}</span>${x.en?`<span class="en">${esc(x.en)}</span>`:''}${l?`<span class="badge">${esc(qtyTxt(l.q,l.u))}</span>`:''}</button>`}).join('')}
@@ -516,7 +517,7 @@ $('view').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.go)return go(t.dataset.go);
   if(t.dataset.g){grp=t.dataset.g;return render()}
-  if(t.classList.contains('tile')&&t.dataset.k){const k=t.dataset.k;const c=S.custom.find(x=>x.k===k);return addToList(k,c?c.n:'')}
+  if(t.classList.contains('tile')&&t.dataset.k){const k=t.dataset.k;const ex=S.list.find(x=>x.k===k&&!x.done);if(ex){S.list=S.list.filter(x=>x!==ex);persist();toast(`${info(k,ex.n).ta} removed`);return render()}const c=S.custom.find(x=>x.k===k);return addToList(k,c?c.n:'')}
   if(t.id==='addNew'){addCustom(q);q='';return render()}
   if(t.id==='addBasket'){let n=0;for(const b of S.basket){if(!S.list.some(x=>x.k===b.k&&!x.done)){S.list.push({id:uid(),k:b.k,n:b.n,q:b.q,u:b.u,done:false,t:Date.now()+n});n++}}persist();toast(n?`${n} usual items added`:'Usual items are already on the list');tab='list';return render()}
   if(t.id==='saveBasket'){S.basket=S.list.map(x=>({k:x.k,n:x.n,q:x.q,u:x.u})).filter((b,i,a)=>a.findIndex(y=>y.k===b.k)===i);persist();toast(`Saved ${S.basket.length} items as your usual basket`);return render()}
@@ -541,6 +542,7 @@ $('view').addEventListener('click',e=>{
 if($('topArt'))$('topArt').innerHTML=[['tomato',62,8,44],['brinjal',96,2,50],['banana',70,50,48],['coriander',110,48,44],['carrot',38,46,40]].map(([k,x,y,s])=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 64 64">${SH[BY[k].sh](...BY[k].c)}</svg>`).join('');
 {const d=today(),k=(5-d.getDay()+7)%7;$('nextTrip').textContent=k===0?'இன்று சந்தை! Santhai today':`Next santhai: Friday · ${k} day${k>1?'s':''} away`}
 
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.classList.contains('ph')){const k=t.dataset.k;PHOTOS.delete(k);const it=BY[k]||info(k,'');t.outerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${SH[it.sh]?SH[it.sh](...it.c):SH.custom()}</svg>`}},true);
 render();
 Promise.allSettled([fetch('img/credits.json').then(r=>r.ok?r.json():[]),fetch('data/uzhavar.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null)]).then(([c,u])=>{
   if(c.status==='fulfilled'&&Array.isArray(c.value)){CREDITS=c.value.filter(x=>x&&typeof x.k==='string');PHOTOS=new Set(CREDITS.map(x=>x.k))}
