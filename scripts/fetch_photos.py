@@ -6,7 +6,7 @@ Only public domain, CC0, CC BY and CC BY-SA photos are used.
 To force a specific photo, put {"key": "File:Exact name.jpg"} in scripts/photo_overrides.json.
 To skip an item (keep the drawing), put {"key": null}.
 """
-import io, json, re, sys, time, html
+import io, json, re, sys, time, html, subprocess
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -20,6 +20,8 @@ API = "https://commons.wikimedia.org/w/api.php"
 S = requests.Session()
 S.headers["User-Agent"] = "FridaySanthaiApp/1.0 (personal grocery app; github.com) python-requests"
 ONLY = set(sys.argv[1:])  # optional: only these keys
+sys.stdout.reconfigure(line_buffering=True)
+START = time.time()
 
 OK_LIC = re.compile(r"^(cc0|public domain|pd|cc[- ]by([- ]sa)?[- ]?\d)", re.I)
 BAD_LIC = re.compile(r"\bnc\b|\bnd\b|-nc|-nd", re.I)
@@ -40,7 +42,7 @@ def strip(s):
 
 
 def info_props():
-    return dict(prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth=1024,
+    return dict(prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth=640,
                 iiextmetadatafilter="LicenseShortName|Artist|Credit|ImageDescription")
 
 
@@ -48,7 +50,7 @@ def candidates(q):
     if q.startswith("Category:"):
         d = api(action="query", generator="categorymembers", gcmtitle=q, gcmtype="file", gcmlimit=30, **info_props())
     else:
-        d = api(action="query", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=15, **info_props())
+        d = api(action="query", generator="search", gsrsearch=q + " filetype:bitmap", gsrnamespace=6, gsrlimit=10, **info_props())
     return (d.get("query") or {}).get("pages") or []
 
 
@@ -88,7 +90,7 @@ def score(im, title, words):
     border = [px[x, y] for x in range(sw) for y in (0, 1, sh - 2, sh - 1)] + \
              [px[x, y] for y in range(sh) for x in (0, 1, sw - 2, sw - 1)]
     white = sum(v > 228 for v in border) / len(border)
-    allpx = list(sm.getdata())
+    allpx = list(sm.tobytes())
     cover = sum(v < 228 for v in allpx) / len(allpx)
     cov_ok = 1.0 if 0.12 < cover < 0.75 else 0.4
     t = title.lower()
@@ -129,6 +131,15 @@ def compose(rgba, size=384):
     return canvas
 
 
+def save_progress(msg="Vegetable photos (progress)"):
+    """Commit what is done so far, so a time-out never loses work (only on GitHub)."""
+    if not Path("/home/runner").exists():
+        return
+    subprocess.run("git config user.name photo-bot && git config user.email photo-bot@users.noreply.github.com"
+                   f" && git add img && (git diff --cached --quiet || (git commit -q -m '{msg}' && git pull -q --rebase && git push -q))",
+                   shell=True, cwd=ROOT)
+
+
 def main():
     credits_path = OUT / "credits.json"
     credits = {c["k"]: c for c in json.loads(credits_path.read_text())} if credits_path.exists() else {}
@@ -160,7 +171,7 @@ def main():
             print(k, "search failed", e)
             continue
         best = None
-        for c in list(pool.values())[:24]:
+        for c in list(pool.values())[:12]:
             im = get_img(c["url"])
             if im is None:
                 continue
@@ -183,6 +194,13 @@ def main():
                           page=c["page"], score=round(s, 2), check=white < 0.35 and k not in OVR)
         print(k, "->", c["title"], c["lic"], round(s, 2))
         credits_path.write_text(json.dumps(sorted(credits.values(), key=lambda x: x["k"]), ensure_ascii=False, indent=1))
+        done_now = getattr(main, "n", 0) + 1
+        main.n = done_now
+        if done_now % 6 == 0:
+            save_progress()
+        if time.time() - START > 45 * 60:
+            print("stopping early to stay inside the time limit; run again to continue")
+            break
 
     # contact sheet for review
     keys = [k for k in ITEMS if (OUT / f"{k}.webp").exists()]
@@ -197,6 +215,7 @@ def main():
         d.text((x + 6, y + cell), k + (" (check)" if credits.get(k, {}).get("check") else ""), fill=(20, 20, 20))
     sheet.save(OUT / "review.jpg", quality=80)
     print("done:", len(keys), "photos")
+    save_progress("Vegetable photos")
 
 
 if __name__ == "__main__":
