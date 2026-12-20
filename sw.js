@@ -6,8 +6,8 @@ const put=(req,res)=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone(
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
-  // fresh first for the page, prices and photo list; fall back to the saved copy offline
-  if(r.mode==='navigate'||u.pathname.endsWith('.json')||u.pathname.endsWith('.html')){
+  // fresh first for the page, its scripts and data; fall back to the saved copy offline
+  if(r.mode==='navigate'||/\.(json|html|js)$/.test(u.pathname)){
     e.respondWith(fetch(r).then(res=>put(r,res)).catch(()=>caches.match(r).then(h=>h||caches.match('./index.html'))));return;
   }
   e.respondWith(caches.match(r).then(h=>h||fetch(r).then(res=>put(r,res))));

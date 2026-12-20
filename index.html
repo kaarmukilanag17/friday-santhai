@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#101a14);--card:light-dark(#fff,#18261d);--ink:light-dark(#18241c,#eef3ee);--soft:light-dark(#5f6d64,#a4b5aa);--line:light-dark(#e4e8df,#27382d);--leaf:#1d5c3a;--leaf2:light-dark(#e5f1e7,#1b3324);--tur:#f4b400;--tur2:light-dark(#fff4d1,#3a3010);--tom:#e0442b;--tom2:light-dark(#fde5e0,#3d1c16)}
+:root{--red-t:light-dark(#b3321e,#ff9e8a);--amb-t:light-dark(#8a5a00,#ffd166);--grn-t:light-dark(#24763a,#8fd6a3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -24,6 +25,11 @@ input,select{min-height:46px;font-size:16px;border-radius:12px;border:1.5px soli
 .app{max-width:620px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .pic{background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pic svg{filter:drop-shadow(0 3px 2px rgba(40,30,10,.22))}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop{animation:pop .28s ease-out}
+@keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ticked .tick svg{animation:tick .3s ease-out}
 img.ph{width:88%;height:88%;object-fit:contain;border-radius:50%;display:block}
 </style>
 </head>
@@ -104,6 +110,7 @@ nav .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--tom);
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="catalog.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -120,119 +127,17 @@ const rs=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
 
-/* ---------- illustrations (64x64) ---------- */
-const lf='#3f8f3a';
-const SH={
-round:(c,l=lf)=>`<circle cx="32" cy="36" r="20" fill="${c}"/><ellipse cx="24" cy="29" rx="6" ry="4" fill="#fff" opacity=".28"/><path d="M32 17c-3-5-9-5-12-2 4 3 8 3 12 2zm0 0c3-5 9-5 12-2-4 3-8 3-12 2z" fill="${l}"/><path d="M32 17v-6" stroke="${l}" stroke-width="3" stroke-linecap="round"/>`,
-apple:(c)=>`<path d="M32 22c-6-6-22-4-22 14 0 14 10 22 16 22 3 0 4-2 6-2s3 2 6 2c6 0 16-8 16-22 0-18-16-20-22-14z" fill="${c}"/><ellipse cx="22" cy="32" rx="4" ry="6" fill="#fff" opacity=".28"/><path d="M32 22c0-6 2-10 4-12" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 14c6-4 12-2 12-2-2 6-8 7-12 2z" fill="${lf}"/>`,
-onion:(c)=>`<path d="M32 12c3 8 18 14 18 28a18 18 0 0 1-36 0c0-14 15-20 18-28z" fill="${c}"/><path d="M32 16v38M25 26c-5 8-5 20 1 28M39 26c5 8 5 20-1 28" stroke="#fff" stroke-opacity=".4" fill="none" stroke-width="1.6"/><path d="M30 13c0-5 1-8 2-9 1 1 2 4 2 9" fill="#c7a46a"/>`,
-tuber:(c,d)=>`<path d="M8 36c0-12 12-19 25-17s23 8 23 17-11 15-26 15S8 47 8 36z" fill="${c}"/><g fill="${d}"><circle cx="22" cy="32" r="1.8"/><circle cx="36" cy="28" r="1.6"/><circle cx="44" cy="38" r="1.8"/><circle cx="28" cy="42" r="1.6"/></g><ellipse cx="22" cy="27" rx="7" ry="3" fill="#fff" opacity=".2"/>`,
-long_tuber:(c,d)=>`<g transform="rotate(-25 32 34)"><path d="M6 34c4-9 16-12 26-12s22 4 26 12c-4 8-16 12-26 12S10 42 6 34z" fill="${c}"/><path d="M14 32h4M26 38h5M40 30h4" stroke="${d}" stroke-width="2" stroke-linecap="round"/></g>`,
-carrot:(c,l=lf,o)=>`<path d="M20 20h24L33 61h-2z" fill="${c}" ${o?`stroke="${o}" stroke-width="1.2"`:''}/><path d="M25 28h6M28 38h6M29 48h4" stroke="#000" stroke-opacity=".15" stroke-width="2" stroke-linecap="round"/><path d="M30 20c-6-6-6-12-4-16 3 4 5 10 4 16zm4 0c6-6 6-12 4-16-3 4-5 10-4 16zm-2 0c0-6 0-12 0-16" stroke="${l}" stroke-width="2" fill="${l}"/>`,
-pods:(c)=>[18,32,46].map((x,i)=>`<path d="M${x-2} 8q12 ${24+i*2} ${2} 50q-10-24-2-50z" fill="${c}" opacity="${1-i*.12}"/>`).join('')+`<path d="M14 8h36" stroke="${lf}" stroke-width="3" stroke-linecap="round"/>`,
-peas:(c)=>`<path d="M8 38c8-14 40-20 48-10-6 16-40 22-48 10z" fill="${c}"/><g fill="#a8dc7a">${[18,27,36,45].map(x=>`<circle cx="${x}" cy="${36-(x-18)/5}" r="4.2"/>`).join('')}</g><path d="M56 28c2-4 4-6 6-6" stroke="${lf}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-brinjal:(c,l=lf)=>`<ellipse cx="34" cy="38" rx="15" ry="21" transform="rotate(-25 34 38)" fill="${c}"/><ellipse cx="30" cy="34" rx="3" ry="9" transform="rotate(-25 30 34)" fill="#fff" opacity=".25"/><path d="M18 18c8-2 16-2 20 2l-2 8c-6 2-12 0-16-4z" fill="${l}"/><path d="M26 18c-2-6 0-10 2-12" stroke="${l}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,
-okra:(c)=>`<g transform="rotate(-35 32 32)"><path d="M26 12h12l-4 42-2 7-2-7z" fill="${c}"/><path d="M30 14l1 42M34 14l-1 42" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/><rect x="28" y="5" width="8" height="9" rx="3" fill="#3c6e20"/></g>`,
-stick:(c)=>`<g transform="rotate(-40 32 32)">${[-6,6].map(o=>`<rect x="${29+o}" y="3" width="6" height="58" rx="3" fill="${c}"/>${[12,24,36,48].map(y=>`<ellipse cx="${32+o}" cy="${y}" rx="3.6" ry="2" fill="${c}"/>`).join('')}`).join('')}</g>`,
-bitter:(c)=>`<g transform="rotate(-35 32 32)"><ellipse cx="32" cy="34" rx="10" ry="25" fill="${c}"/>${[16,24,32,40,48].map((y,i)=>`<circle cx="${28+(i%2)*8}" cy="${y}" r="2.4" fill="#fff" opacity=".28"/><circle cx="${32}" cy="${y+4}" r="2" fill="#000" opacity=".12"/>`).join('')}<path d="M32 9V3" stroke="#3c6e20" stroke-width="3" stroke-linecap="round"/></g>`,
-snake:(c)=>`<path d="M8 56C18 44 16 26 30 18s20-8 26-10" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M8 56C18 44 16 26 30 18s20-8 26-10" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 5" fill="none"/>`,
-gourd:(c)=>`<path d="M32 6c4 0 6 6 6 14 0 7 12 12 12 25a18 18 0 0 1-36 0c0-13 12-18 12-25 0-8 2-14 6-14z" fill="${c}"/><ellipse cx="24" cy="42" rx="4" ry="8" fill="#fff" opacity=".25"/><path d="M32 6V2" stroke="#3c6e20" stroke-width="3" stroke-linecap="round"/>`,
-cuke:(c)=>`<g transform="rotate(-35 32 32)"><rect x="24" y="6" width="16" height="52" rx="8" fill="${c}"/><path d="M29 12v40M35 12v40" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>${[16,28,40].map(y=>`<circle cx="32" cy="${y}" r="1.4" fill="#000" opacity=".2"/>`).join('')}</g>`,
-melon:(c,s)=>`<ellipse cx="32" cy="34" rx="26" ry="22" fill="${c}"/>${[-14,-5,5,14].map(x=>`<path d="M${32+x} 13q${x*.6} 21 0 43" stroke="${s}" stroke-width="3.5" fill="none" opacity=".7"/>`).join('')}`,
-pumpkin:(c,l=lf)=>`<ellipse cx="20" cy="38" rx="13" ry="17" fill="${c}"/><ellipse cx="44" cy="38" rx="13" ry="17" fill="${c}"/><ellipse cx="32" cy="38" rx="13" ry="19" fill="${c}" stroke="#000" stroke-opacity=".12" stroke-width="2"/><path d="M32 20c0-6 2-9 5-11" stroke="${l}" stroke-width="4" stroke-linecap="round" fill="none"/>`,
-cabbage:(c)=>`<circle cx="32" cy="34" r="24" fill="${c}"/><path d="M32 58V20M32 34c-8-4-14-12-14-20M32 40c8-4 16-10 18-20M32 48c-10-2-18-8-22-16" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M10 30c4-12 14-18 22-18" stroke="#6fae4a" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-cauli:(c,l=lf)=>`<path d="M6 40c6 10 14 18 26 18s20-8 26-18c-8 2-14 0-18-4H24c-4 4-10 6-18 4z" fill="${l}"/>${[[22,30,9],[32,24,10],[42,30,9],[27,38,8],[38,38,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#d8cdaa" stroke-width="1"/>`).join('')}`,
-chilli:(c)=>`<path d="M16 14c2 22 12 36 34 42-24 2-38-16-38-40z" fill="${c}"/><path d="M14 16c0-4 2-8 6-10" stroke="#2f6b1f" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M24 34c4 8 10 14 18 18" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/>`,
-garlic:(c,d)=>`<path d="M32 10c4 8 22 14 22 30 0 12-10 18-22 18S10 52 10 40c0-16 18-22 22-30z" fill="${c}" stroke="${d}" stroke-width="1.5"/><path d="M32 14v42M22 26c-6 10-4 24 4 30M42 26c6 10 4 24-4 30" stroke="${d}" stroke-width="1.5" fill="none"/>`,
-coconut:(c)=>`<circle cx="32" cy="34" r="23" fill="${c}"/><g stroke="#5c3a18" stroke-width="1.4" opacity=".6">${[0,30,60,90,120,150].map(a=>`<path d="M32 34l${(22*Math.cos(a*Math.PI/180)).toFixed(1)} ${(22*Math.sin(a*Math.PI/180)).toFixed(1)}" />`).join('')}</g><g fill="#3d2410"><circle cx="27" cy="26" r="3"/><circle cx="37" cy="26" r="3"/><circle cx="32" cy="33" r="3"/></g>`,
-banana:(c,s='#5b4a1c')=>[0,7,14].map(o=>`<path d="M${12+o} ${16-o*.2}c2 22 14 34 ${36-o} ${34-o*.6}-${18-o*.4}-4-${30-o} -14-${36-o}-34z" fill="${c}" stroke="#000" stroke-opacity=".12"/>`).join('')+`<path d="M10 16c2-4 4-6 8-8" stroke="${s}" stroke-width="4" stroke-linecap="round" fill="none"/>`,
-flower:(c)=>`<path d="M32 4c11 12 17 24 17 36a17 17 0 0 1-34 0c0-12 6-24 17-36z" fill="${c}"/><path d="M32 10c-7 10-10 20-10 30M32 10c7 10 10 20 10 30M32 10v46" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/><path d="M26 56c2 4 10 4 12 0" stroke="#e7c46a" stroke-width="3" fill="none"/>`,
-stem:(c)=>`<g transform="rotate(-30 32 32)"><rect x="20" y="8" width="24" height="50" rx="4" fill="${c}" stroke="#b9c99a" stroke-width="1.5"/><ellipse cx="32" cy="9" rx="12" ry="4" fill="#f7faf0" stroke="#b9c99a" stroke-width="1.5"/>${[22,34,46].map(y=>`<path d="M20 ${y}h24" stroke="#b9c99a" stroke-width="1.5"/>`).join('')}</g>`,
-corn:(c,l)=>`<g transform="rotate(-30 32 32)"><ellipse cx="32" cy="30" rx="11" ry="24" fill="${c}"/>${[12,18,24,30,36,42,48].map(y=>`<path d="M22 ${y}h20" stroke="#d99a00" stroke-width="1.2"/>`).join('')}<path d="M32 30v24M27 12v40M37 12v40" stroke="#d99a00" stroke-width="1.2"/><path d="M20 30c-4 14 2 26 12 30-8-8-8-20-6-30zM44 30c4 14-2 26-12 30 8-8 8-20 6-30z" fill="${l}"/></g>`,
-mushroom:(c)=>`<path d="M8 32c0-14 12-22 24-22s24 8 24 22z" fill="#c9a57a"/><path d="M8 32h48" stroke="#a6825a" stroke-width="2"/><path d="M24 32h16l-2 22c-2 3-10 3-12 0z" fill="${c}"/><g fill="#f3e3c8" opacity=".8"><circle cx="22" cy="22" r="3"/><circle cx="36" cy="18" r="2.5"/><circle cx="44" cy="26" r="2"/></g>`,
-leafy:(c,s='#7fb04a')=>`${[-48,-24,0,24,48].map(a=>`<g transform="rotate(${a} 32 56)"><path d="M32 56V22" stroke="${s}" stroke-width="2.5"/><ellipse cx="32" cy="${a?20:16}" rx="8" ry="13" fill="${c}"/><path d="M32 ${a?10:6}v20" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/></g>`).join('')}<rect x="26" y="46" width="12" height="6" rx="2" fill="#c98a4a"/>`,
-sprig:(c,s='#5b7a2a')=>`<path d="M32 60V6" stroke="${s}" stroke-width="2.5"/>${[10,18,26,34,42,50].map((y,i)=>`<ellipse cx="${24-i*.4}" cy="${y}" rx="8" ry="3.6" transform="rotate(-25 ${24-i*.4} ${y})" fill="${c}"/><ellipse cx="${40+i*.4}" cy="${y}" rx="8" ry="3.6" transform="rotate(25 ${40+i*.4} ${y})" fill="${c}"/>`).join('')}`,
-coriander:(c,s='#7fb04a')=>`${[-30,-10,10,30].map(a=>`<g transform="rotate(${a} 32 60)"><path d="M32 60V20" stroke="${s}" stroke-width="2"/>${[[32,14],[25,22],[39,22]].map(([x,y])=>`<path d="M${x} ${y-6}c5 2 6 8 0 10-6-2-5-8 0-10z" fill="${c}"/>`).join('')}</g>`).join('')}`,
-mango:(c,b='#f08a24')=>`<path d="M18 18c12-12 34-6 36 14s-14 28-28 24S8 30 18 18z" fill="${c}"/><path d="M38 20c10 4 14 14 12 24-4-10-8-16-12-24z" fill="${b}" opacity=".6"/><path d="M20 16c-2-4-2-8 0-10" stroke="#5b4a1c" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M20 12c-8-4-14 0-14 0 4 6 10 6 14 0z" fill="${lf}"/>`,
-pome:(c)=>`<circle cx="32" cy="36" r="21" fill="${c}"/><ellipse cx="24" cy="30" rx="6" ry="4" fill="#fff" opacity=".25"/><path d="M26 16l2-8 4 5 4-5 2 8z" fill="${c}" stroke="#7a1a1a" stroke-width="1"/>`,
-grapes:(c)=>`<path d="M32 8v8M32 12c6-6 14-4 14-4-4 6-10 6-14 4z" stroke="#5b7a2a" stroke-width="2.5" fill="${lf}"/>${[[24,22],[34,20],[44,24],[20,32],[30,31],[40,32],[25,41],[35,41],[30,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6.2" fill="${c}"/><circle cx="${x-2}" cy="${y-2}" r="1.6" fill="#fff" opacity=".4"/>`).join('')}`,
-pine:(c)=>`<ellipse cx="32" cy="42" rx="15" ry="19" fill="${c}"/><g stroke="#a06a0a" stroke-width="1.4" opacity=".7"><path d="M18 34l26 20M18 44l18 14M22 26l24 18M28 24l18 12M46 34l-26 20M46 44l-18 14M42 26l-24 18M36 24l-18 12"/></g><path d="M32 24l-10-14 8 6-2-12 4 10 4-10-2 12 8-6z" fill="${lf}"/>`,
-jack:(c)=>`<ellipse cx="32" cy="34" rx="20" ry="26" fill="${c}"/>${Array.from({length:18},(_,i)=>`<circle cx="${18+(i%5)*7+(Math.floor(i/5)%2)*3}" cy="${16+Math.floor(i/5)*11}" r="1.8" fill="#4a6a1a" opacity=".6"/>`).join('')}<path d="M32 8V2" stroke="#5b4a1c" stroke-width="4" stroke-linecap="round"/>`,
-papaya:(c,b='#7fb04a')=>`<path d="M32 6c12 0 18 14 18 28s-8 24-18 24-18-10-18-24S20 6 32 6z" fill="${c}"/><path d="M32 6c-8 2-12 12-12 22 4-10 8-14 12-22z" fill="${b}" opacity=".8"/><ellipse cx="26" cy="38" rx="3" ry="9" fill="#fff" opacity=".25"/>`,
-berries:(c)=>[[22,40,12],[42,38,12],[32,22,11]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x} ${y-r+2}v${2*r-4}" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>`).join(''),
-custard:(c)=>`<circle cx="32" cy="36" r="21" fill="${c}"/>${[[24,24],[34,22],[42,30],[22,34],[32,32],[42,42],[26,44],[36,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#5b7a2a" stroke-width="1.4" opacity=".6"/>`).join('')}`,
-sapota:(c)=>`<ellipse cx="32" cy="36" rx="20" ry="18" fill="${c}"/><ellipse cx="25" cy="30" rx="6" ry="3" fill="#fff" opacity=".2"/><path d="M32 18c0-4 1-7 3-9" stroke="#5b4a1c" stroke-width="3" stroke-linecap="round" fill="none"/>`,
-netmelon:(c)=>`<circle cx="32" cy="34" r="24" fill="${c}"/><g stroke="#fff" stroke-opacity=".45" stroke-width="1.2" fill="none"><path d="M12 26c10 4 30 4 40 0M10 36c12 4 32 4 44 0M14 46c10 4 26 4 36 0M24 12c-4 14-4 30 0 44M40 12c4 14 4 30 0 44"/></g>`,
-custom:(c)=>`<path d="M10 30h44l-6 24H16z" fill="#c98a4a"/><path d="M10 30h44" stroke="#8a5a2a" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#e0442b"/><circle cx="38" cy="22" r="9" fill="#5ea83a"/><circle cx="31" cy="27" r="7" fill="#f4b400"/>`
-};
 let PHOTOS=new Set(),CREDITS=[],UZ=null;
 const svg=(it,cls='')=>PHOTOS.has(it.k)?`<img class="ph" data-k="${esc(it.k)}" src="img/${encodeURIComponent(it.k)}.webp" alt="" loading="lazy">`:`<svg viewBox="0 0 64 64" class="${cls}" aria-hidden="true">${SH[it.sh]?SH[it.sh](...it.c):SH.custom()}</svg>`;
 const uzFor=k=>{const l=UZ&&UZ.prices&&UZ.prices[k];return l&&l.length?l[l.length-1]:null};
 const uzTxt=k=>{const u=uzFor(k);return u?`Uzhavar ${u.d===iso(today())?'today':fmt(u.d)} ₹${u.avg}${u.min!=null&&u.max!=null&&u.min!==u.max?` <span class="uzr">(₹${u.min}–${u.max})</span>`:''}`:''};
 
-/* ---------- catalogue: key, Tamil, English, search words, group, shape, colours, unit, default qty, fridge days, room days, best place ---------- */
-const RAW=[
-['tomato','தக்காளி','Tomato','thakkali','kai','round',['#e0442b'],'kg',1,7,4,'R'],
-['onion','பெரிய வெங்காயம்','Onion','vengayam periya','kai','onion',['#b4456a'],'kg',1,30,30,'R'],
-['shallot','சின்ன வெங்காயம்','Small onion','chinna vengayam sambar shallot','kai','onion',['#cf6f86'],'kg',0.5,30,30,'R'],
-['brinjal','கத்தரிக்காய்','Brinjal','kathirikai eggplant','kai','brinjal',['#6b2d7b'],'kg',0.5,5,2,'F'],
-['okra','வெண்டைக்காய்','Ladies finger','vendakkai okra bhindi','kai','okra',['#5c9e35'],'kg',0.25,3,1,'F'],
-['drumstick','முருங்கைக்காய்','Drumstick','murungakkai','kai','stick',['#4f8a30'],'pc',4,5,2,'F'],
-['beans','பீன்ஸ்','Beans','beans','kai','pods',['#5ea83a'],'kg',0.25,5,2,'F'],
-['avarai','அவரைக்காய்','Broad beans','avarakkai avarai','kai','pods',['#8cbf5a'],'kg',0.25,5,2,'F'],
-['cluster','கொத்தவரங்காய்','Cluster beans','kothavarangai','kai','pods',['#6fae4a'],'kg',0.25,4,2,'F'],
-['bitter','பாகற்காய்','Bitter gourd','pavakkai','kai','bitter',['#3f8f3a'],'kg',0.25,5,2,'F'],
-['ridge','பீர்க்கங்காய்','Ridge gourd','peerkangai','kai','bitter',['#86ad55'],'kg',0.5,4,2,'F'],
-['snake','புடலங்காய்','Snake gourd','pudalangai','kai','snake',['#9ccc65'],'pc',1,5,3,'F'],
-['bottle','சுரைக்காய்','Bottle gourd','suraikkai sorakkai','kai','gourd',['#a5c96a'],'pc',1,7,4,'F'],
-['chowchow','சௌசௌ','Chow chow','chow chow chayote bangalore kathirikai','kai','gourd',['#b5d98a'],'pc',2,14,7,'F'],
-['ash','வெள்ளைப் பூசணி','Ash gourd','vellai poosani poosanikai','kai','melon',['#b9cfa8','#e6efe0'],'kg',1,30,14,'R'],
-['pumpkin','மஞ்சள் பூசணி','Pumpkin','parangikai manjal poosani','kai','pumpkin',['#e8901f'],'kg',1,30,14,'R'],
-['cabbage','முட்டைக்கோஸ்','Cabbage','muttaikose','kai','cabbage',['#9fd07a'],'pc',1,14,4,'F'],
-['cauli','காலிஃபிளவர்','Cauliflower','cauliflower gobi','kai','cauli',['#f3ecd2'],'pc',1,7,2,'F'],
-['cucumber','வெள்ளரிக்காய்','Cucumber','vellarikai','kai','cuke',['#4f9a3a'],'pc',3,7,3,'F'],
-['capsicum','குடைமிளகாய்','Capsicum','kudai milagai bell pepper','kai','round',['#3d9b35','#2d6b25'],'kg',0.25,7,3,'F'],
-['chilli','பச்சை மிளகாய்','Green chilli','pachai milagai','kai','chilli',['#3c9a2f'],'kg',0.1,10,4,'F'],
-['rawbanana','வாழைக்காய்','Raw banana','vazhakkai plantain','kai','banana',['#6aa84f'],'pc',3,5,4,'R'],
-['lemon','எலுமிச்சை','Lemon','elumichai lime','kai','round',['#f4d03f'],'pc',6,21,7,'F'],
-['garlic','பூண்டு','Garlic','poondu','kai','garlic',['#f4efe4','#c9b9a0'],'kg',0.25,60,30,'R'],
-['corn','மக்காச்சோளம்','Corn','makka cholam sweet corn','kai','corn',['#f4c430','#7fb04a'],'pc',2,3,2,'F'],
-['peas','பட்டாணி','Peas','pattani','kai','peas',['#6cbf45'],'kg',0.25,4,2,'F'],
-['mushroom','காளான்','Mushroom','kaalan','kai','mushroom',['#efe4d0'],'pc',1,4,1,'F'],
-['potato','உருளைக்கிழங்கு','Potato','urulai urulaikizhangu','kizhangu','tuber',['#c99a5b','#8a6334'],'kg',1,30,21,'R'],
-['carrot','கேரட்','Carrot','carrot','kizhangu','carrot',['#f07c1e'],'kg',0.5,21,5,'F'],
-['beetroot','பீட்ரூட்','Beetroot','beet','kizhangu','round',['#8e1d4a'],'kg',0.5,14,4,'F'],
-['radish','முள்ளங்கி','Radish','mullangi','kizhangu','carrot',['#f6f3ea',lf,'#d9d4c4'],'kg',0.5,10,3,'F'],
-['ginger','இஞ்சி','Ginger','inji','kizhangu','long_tuber',['#d8b27a','#a07a40'],'kg',0.1,21,14,'F'],
-['yam','சேனைக்கிழங்கு','Yam','senaikizhangu senai','kizhangu','tuber',['#8a6a4a','#5c4330'],'kg',0.5,30,21,'R'],
-['sweetpotato','சர்க்கரைவள்ளிக்கிழங்கு','Sweet potato','sakkaraivalli','kizhangu','long_tuber',['#b04a5a','#7a2a3a'],'kg',0.5,14,14,'R'],
-['tapioca','மரவள்ளிக்கிழங்கு','Tapioca','maravalli kappa','kizhangu','long_tuber',['#7a5236','#4a2f1d'],'kg',0.5,3,2,'R'],
-['coriander','கொத்தமல்லி','Coriander','kothamalli','keerai','coriander',['#4f9e3a'],'bunch',1,7,2,'F'],
-['curry','கறிவேப்பிலை','Curry leaves','karuveppilai kariveppilai','keerai','sprig',['#2f7a2a'],'bunch',1,10,3,'F'],
-['mint','புதினா','Mint','pudina','keerai','leafy',['#5cb85c'],'bunch',1,5,2,'F'],
-['arai','அரைக்கீரை','Arai keerai','arai keerai amaranth','keerai','leafy',['#3f8f3a'],'bunch',1,3,1,'F'],
-['siru','சிறுகீரை','Siru keerai','siru keerai','keerai','leafy',['#5aa040'],'bunch',1,3,1,'F'],
-['mulai','முளைக்கீரை','Mulai keerai','mulai keerai','keerai','leafy',['#4c9a35'],'bunch',1,3,1,'F'],
-['palak','பாலக்கீரை','Palak','palak spinach pasalai','keerai','leafy',['#2e7d32'],'bunch',1,3,1,'F'],
-['murungaikeerai','முருங்கைக்கீரை','Drumstick leaves','murungai keerai moringa','keerai','sprig',['#5aa83a'],'bunch',1,3,1,'F'],
-['agathi','அகத்திக்கீரை','Agathi keerai','agathi','keerai','sprig',['#6fb04a'],'bunch',1,3,1,'F'],
-['ponnanganni','பொன்னாங்கண்ணி','Ponnanganni','ponnanganni','keerai','leafy',['#6aa84f'],'bunch',1,3,1,'F'],
-['banana','வாழைப்பழம்','Banana','vazhaipazham pazham poovan rasthali','pazham','banana',['#f4d03f'],'pc',6,5,4,'R'],
-['redbanana','செவ்வாழை','Red banana','sevvazhai','pazham','banana',['#b5423a','#4a3a1c'],'pc',4,5,4,'R'],
-['mango','மாம்பழம்','Mango','mambazham maambazham','pazham','mango',['#f6c33b'],'kg',1,6,4,'R'],
-['apple','ஆப்பிள்','Apple','apple','pazham','apple',['#d62d3a'],'kg',0.5,30,7,'F'],
-['orange','ஆரஞ்சு','Orange','orange kamala','pazham','round',['#f39221'],'kg',1,14,7,'F'],
-['sathukudi','சாத்துக்குடி','Sweet lime','sathukudi mosambi','pazham','round',['#a8c94a'],'kg',1,14,7,'F'],
-['guava','கொய்யா','Guava','koyya koyyapazham','pazham','round',['#b6d77a'],'kg',0.5,5,3,'R'],
-['grapes','திராட்சை','Grapes','thratchai thiratchai','pazham','grapes',['#6a3d8a'],'kg',0.5,7,2,'F'],
-['pomegranate','மாதுளை','Pomegranate','madhulai mathulai','pazham','pome',['#c0283a'],'kg',0.5,30,10,'F'],
-['amla','நெல்லிக்காய்','Amla','nellikai gooseberry','pazham','berries',['#c3dc6a'],'kg',0.25,14,5,'F']
-];
 const CAT=RAW.map(([k,ta,en,w,g,sh,c,u,q,f,r,p])=>({k,ta,en,w:(ta+' '+en+' '+w).toLowerCase(),g,sh,c,u,q,f,r,p}));
 const BY=Object.fromEntries(CAT.map(x=>[x.k,x]));
 const GROUPS=[['all','எல்லாம்','All'],['kai','காய்','Vegetables'],['keerai','கீரை','Greens'],['kizhangu','கிழங்கு','Roots'],['pazham','பழம்','Fruits']];
 const UNITS={kg:{ta:'கிலோ',en:'kg',step:.25},bunch:{ta:'கட்டு',en:'bunch',step:1},pc:{ta:'எண்',en:'pc',step:1},heap:{ta:'கூறு',en:'heap',step:1}};
 const info=(key,name)=>BY[key]||{k:key,ta:name,en:'',sh:'custom',c:[],u:'kg',q:1,f:5,r:2,p:'F',g:'custom'};
+const taWrap=t=>{const e=esc(t).replace('சர்க்கரைவள்ளி','சர்க்கரை<wbr>வள்ளி');return e.replace(/^(.{2,}?)(காய்|கிழங்கு|கீரை|பழம்|பூசணி|வெங்காயம்|மிளகாய்|பிளவர்|கோஸ்|ப்பிலை|மல்லி|கண்ணி|ச்சை|க்குடி|ட்சை)$/u,'$1<wbr>$2')};
 const qtyTxt=(q,u)=>{const n=u==='kg'&&q<1?(q*1000)+' g':(+q).toLocaleString('en-IN')+' '+UNITS[u].en;return u==='kg'&&q<1?n:n};
 
 /* ---------- storage ---------- */
@@ -243,6 +148,7 @@ let saveOk=true;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=true}catch(e){if(saveOk)toast('This browser is not saving data');saveOk=false}};
 
 /* ---------- state ---------- */
+let lastPop='',lastTick='';
 let tab=(location.hash.slice(1)||'list');if(!['add','list','home','price'].includes(tab))tab='list';
 let grp='all',q='',openPrice=null;
 
@@ -269,7 +175,7 @@ function addToList(k,name){
   const it=info(k,name);
   const ex=S.list.find(x=>x.k===k&&!x.done);
   if(ex){toast(`${it.ta} is already on the list`)}
-  else{S.list.push({id:uid(),k,n:it.en||name,q:it.q,u:it.u,done:false,t:Date.now()});toast(`${it.ta} ${it.en?'· '+it.en:''} added`)}
+  else{lastPop=k;S.list.push({id:uid(),k,n:it.en||name,q:it.q,u:it.u,done:false,t:Date.now()});toast(`${it.ta} ${it.en?'· '+it.en:''} added`)}
   persist();render();
 }
 function addCustom(name){
@@ -306,7 +212,8 @@ function vAdd(){
 .tile:active{transform:scale(.96)}
 .tile .pic{width:68px;height:68px;border-radius:50%;background:var(--leaf2);display:grid;place-items:center}
 .tile .pic svg{width:56px;height:56px}
-.tile .ta{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.tile .ta{font-size:14.5px;line-height:1.2;overflow-wrap:normal;word-break:normal;max-width:100%}
+.tile .ta.long{font-size:13px}
 .tile .en{font-size:12.5px;line-height:1.1}
 .tile.on{border-color:var(--leaf);background:var(--leaf2)}
 .tile .badge{position:absolute;top:6px;right:6px;background:var(--leaf);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;font-weight:700}
@@ -316,7 +223,7 @@ function vAdd(){
 <p class="muted" style="margin:0 0 8px">Tap to add · tap again to remove · change amounts on the List tab</p>
 <div class="grps">${GROUPS.map(([k,ta,en])=>`<button class="chip" data-g="${k}" aria-pressed="${grp===k}">${ta}<small>${en}</small></button>`).join('')}</div>
 ${S.basket.length?`<div class="basket"><div><b>வழக்கமான கூடை · Usual basket</b><div class="muted">${S.basket.length} items: ${esc(S.basket.slice(0,5).map(b=>info(b.k,b.n).ta).join(', '))}${S.basket.length>5?'…':''}</div></div><button class="btn main" id="addBasket">Add all</button></div>`:''}
-<div class="grid">${shown.map(x=>{const l=inList(x.k);return `<button class="tile ${l?'on':''}" data-k="${esc(x.k)}"><span class="pic">${svg(x)}</span><span class="ta">${esc(x.ta)}</span>${x.en?`<span class="en">${esc(x.en)}</span>`:''}${l?`<span class="badge">${esc(qtyTxt(l.q,l.u))}</span>`:''}</button>`}).join('')}
+<div class="grid">${shown.map(x=>{const l=inList(x.k);return `<button class="tile ${l?'on':''}${l&&x.k===lastPop?' pop':''}" data-k="${esc(x.k)}" aria-pressed="${!!l}"><span class="pic">${svg(x)}</span><span class="ta${[...x.ta].length>11?' long':''}">${taWrap(x.ta)}</span>${x.en?`<span class="en">${esc(x.en)}</span>`:''}${l?`<span class="badge">${esc(qtyTxt(l.q,l.u))}</span>`:''}</button>`}).join('')}
 ${qq&&!shown.some(x=>x.w===qq||x.en.toLowerCase()===qq)?`<button class="tile new" id="addNew"><span class="pic">${SH.custom?`<svg viewBox="0 0 64 64">${SH.custom()}</svg>`:''}</span><span class="ta">+ “${esc(q.trim())}”</span><span class="en">Add new item</span></button>`:''}</div>
 ${!shown.length&&!qq?'<div class="empty">Nothing here.</div>':''}`;
 }
@@ -324,10 +231,10 @@ ${!shown.length&&!qq?'<div class="empty">Nothing here.</div>':''}`;
 function vList(){
   const todo=S.list.filter(x=>!x.done).sort((a,b)=>a.t-b.t),done=S.list.filter(x=>x.done).sort((a,b)=>(b.dt||0)-(a.dt||0));
   const spent=done.reduce((s,x)=>s+(x.pr?x.pr*x.q:0),0);
-  const row=x=>{const it=info(x.k,x.n);return `<li class="${x.done?'done':''}" data-id="${x.id}">
+  const row=x=>{const it=info(x.k,x.n);return `<li class="${x.done?'done':''}${x.done&&x.id===lastTick?' ticked':''}" data-id="${x.id}">
 <span class="pic">${svg(it)}</span>
 <div class="nm"><span class="ta">${esc(it.ta)}</span> ${it.en?`<span class="en">${esc(it.en)}</span>`:''}
-${x.done?`<div class="paid">${x.pr?`${rs(x.pr)}/${UNITS[x.u].en} = <b>${rs(x.pr*x.q)}</b>`:'No price'}${x.v?' · '+esc(x.v):''} <button class="edit" data-a="price">Edit</button></div>${x.pr&&x.u==='kg'&&uzFor(x.k)?(d=>`<div class="vsuz" style="color:${d>0?'var(--tom)':'#2f8a4f'}">${d>0?rs(d)+' more than':d<0?rs(-d)+' less than':'same as'} uzhavar santhai</div>`)(Math.round((x.pr-uzFor(x.k).avg)*10)/10):''}`
+${x.done?`<div class="paid">${x.pr?`${rs(x.pr)}/${UNITS[x.u].en} = <b>${rs(x.pr*x.q)}</b>`:'No price'}${x.v?' · '+esc(x.v):''} <button class="edit" data-a="price">Edit</button></div>${x.pr&&x.u==='kg'&&uzFor(x.k)?(d=>`<div class="vsuz" style="color:${d>0?'var(--red-t)':'var(--grn-t)'}">${d>0?rs(d)+' more than':d<0?rs(-d)+' less than':'same as'} uzhavar santhai</div>`)(Math.round((x.pr-uzFor(x.k).avg)*10)/10):''}`
 :`<div class="qty"><button data-a="minus" aria-label="Less">−</button><b>${esc(qtyTxt(x.q,x.u))}</b><button data-a="plus" aria-label="More">+</button><select data-a="unit" aria-label="Unit">${Object.entries(UNITS).map(([k,u])=>`<option value="${k}" ${k===x.u?'selected':''}>${u.ta} · ${u.en}</option>`).join('')}</select><button class="rm" data-a="del">Remove</button></div><div class="last">${lastHint(x.k)}</div>${uzFor(x.k)?`<div class="uz">${uzTxt(x.k)}</div>`:''}`}
 </div>
 <button class="tick" data-a="${x.done?'untick':'tick'}" aria-label="${x.done?'Mark not bought':'Mark bought'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button>
@@ -370,13 +277,13 @@ function vHome(){
   const gone=S.home.filter(x=>x.s!=='a').sort((a,b)=>(b.dd||'').localeCompare(a.dd||'')).slice(0,12);
   const since=plus(-7);
   const wasted=S.home.filter(x=>x.s==='w'&&(x.dd||'')>=since).length,eaten=S.home.filter(x=>x.s==='u'&&(x.dd||'')>=since).length;
-  const sec=[['இன்றே சமைக்க · Cook today',x=>left(x.e)<=1,'var(--tom)'],['விரைவில் · Within 3 days',x=>left(x.e)>1&&left(x.e)<=3,'var(--tur)'],['நன்றாக உள்ளது · Fresh',x=>left(x.e)>3,'#3f9a55']];
-  const card=(x,col)=>{const it=info(x.k,x.n),d=left(x.e),tot=Math.max(1,Math.round((pd(x.e)-pd(x.b))/864e5)),pct=Math.max(4,Math.min(100,d/tot*100));
+  const sec=[['இன்றே சமைக்க · Cook today',x=>left(x.e)<=1,'var(--tom)','var(--red-t)'],['விரைவில் · Within 3 days',x=>left(x.e)>1&&left(x.e)<=3,'var(--tur)','var(--amb-t)'],['நன்றாக உள்ளது · Fresh',x=>left(x.e)>3,'#3f9a55','var(--grn-t)']];
+  const card=(x,col,tcol)=>{const it=info(x.k,x.n),d=left(x.e),tot=Math.max(1,Math.round((pd(x.e)-pd(x.b))/864e5)),pct=Math.max(4,Math.min(100,d/tot*100));
     return `<li data-id="${x.id}"><span class="pic">${svg(it)}</span><div class="nm"><span class="ta">${esc(it.ta)}</span> <span class="en">${esc(it.en)} · ${esc(qtyTxt(x.q,x.u))}</span>
 <div class="fbar"><i style="width:${d<0?100:pct}%;background:${col}"></i></div>
-<div class="when"><b style="color:${col}">${d<0?`${-d} day${d<-1?'s':''} past`:d===0?'Today':d===1?'Tomorrow':d+' days left'}</b> · ${x.p==='F'?'fridge':'room'} · <label>use by <input type="date" data-a="date" value="${x.e}" aria-label="Use-by date"></label></div></div>
+<div class="when"><b style="color:${tcol}">${d<0?`${-d} day${d<-1?'s':''} past`:d===0?'Today':d===1?'Tomorrow':d+' days left'}</b> · ${x.p==='F'?'fridge':'room'} · <label>use by <input type="date" data-a="date" value="${x.e}" aria-label="Use-by date"></label></div></div>
 <div class="ha"><button data-a="eat">சாப்பிட்டோம்<small>Eaten</small></button><button data-a="toss" class="t">வீணானது<small>Tossed</small></button></div></li>`};
-  let h='';for(const[t,f,c]of sec){const r=act.filter(f);if(r.length)h+=`<h3><i style="background:${c}"></i>${t} · ${r.length}</h3><ul class="hl">${r.map(x=>card(x,c)).join('')}</ul>`}
+  let h='';for(const[t,f,c,tc]of sec){const r=act.filter(f);if(r.length)h+=`<h3><i style="background:${c}"></i>${t} · ${r.length}</h3><ul class="hl">${r.map(x=>card(x,c,tc)).join('')}</ul>`}
   return `<style>
 .week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .week div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}.week b{font-size:22px;display:block;line-height:1.1}.week span{font-size:13px;color:var(--soft)}
@@ -394,8 +301,8 @@ ul.hl{list-style:none;padding:0;margin:0}
 .gone button{color:light-dark(var(--leaf),#bfe3c9);font-weight:700;padding:8px}
 </style>
 <h2>வீட்டில் உள்ளவை<small>At home · use the red ones first</small></h2>
-<div class="week"><div><b>${act.length}</b><span>at home</span></div><div><b>${eaten}</b><span>eaten this week</span></div><div><b style="color:var(--tom)">${wasted}</b><span>tossed this week</span></div></div>
-${h||'<div class="empty">Nothing at home yet. After shopping, tick items on the list and tap “Done shopping”.</div>'}
+<div class="week"><div><b>${act.length}</b><span>at home</span></div><div><b>${eaten}</b><span>eaten this week</span></div><div><b style="color:var(--red-t)">${wasted}</b><span>tossed this week</span></div></div>
+${h||'<div class="empty"><p style="margin:0 0 10px">Nothing at home yet. After the santhai, tick what you bought on the list and tap “Done shopping”. It all lands here with a use-by date.</p><button class="btn main" data-go="list">Open the list</button></div>'}
 ${gone.length?`<details style="margin-top:18px"><summary class="muted" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Recently finished (${gone.length})</summary><ul class="gone">${gone.map(x=>`<li data-id="${x.id}"><span>${x.s==='u'?'✓':'✗'} ${esc(info(x.k,x.n).ta)} <span class="en">${x.s==='u'?'eaten':'tossed'} ${x.dd?fmt(x.dd):''}</span></span><button data-a="undo">Undo</button></li>`).join('')}</ul></details>`:''}`;
 }
 
@@ -439,9 +346,9 @@ ${rows.length?`<ul class="pl">${rows.map(({k,s})=>{const it=info(k,s.last.n),l=s
   return `<li data-k="${esc(k)}"><button class="ph" data-a="open"><span class="pic">${svg(it)}</span><span><span class="ta">${esc(it.ta)}</span> <span class="en">${esc(it.en)}</span><br>${p?`<span class="chg ${ch>0?'up':ch<0?'down':'same'}">${ch>0?'▲':ch<0?'▼':'='} ${rs(Math.abs(ch))} ${ch?`(${Math.abs(pc)}%)`:''}</span> <span class="muted">vs ${rs(p.p)} on ${fmt(p.d)}</span>`:'<span class="muted">first price</span>'}${best?`<br><span class="muted">Cheapest: <b>${esc(best.v)}</b> ${rs(best.p)}/${u}</span>`:''}</span><span class="now">${rs(l.p)}<small>/${u} · ${fmt(l.d)}</small></span></button>
 ${openPrice===k?`<div class="pd"><div class="spark">${s.ps.filter(x=>x.u===l.u).slice(0,10).reverse().map(x=>`<i style="height:${Math.max(8,x.p/Math.max(...s.ps.filter(y=>y.u===l.u).map(y=>y.p))*100)}%" title="${rs(x.p)} ${fmt(x.d)}"></i>`).join('')}</div>
 <table>${s.ps.slice(0,12).map(x=>`<tr><td>${fmt(x.d)}</td><td>${esc(x.v||'—')}</td><td><b>${rs(x.p)}</b>/${UNITS[x.u].en}</td></tr>`).join('')}</table></div>`:''}</li>`}).join('')}</ul>`
-:'<div class="empty">Prices appear here after you tick items on the list and enter what you paid.</div>'}
+:'<div class="empty">Your prices show up here after you tick items at the santhai and enter what you paid. Next week it shows whether each one went up or down.</div>'}
 ${UZ&&UZ.prices&&Object.keys(UZ.prices).length?`<h2 style="font-size:18px;margin-top:22px">உழவர் சந்தை · Uzhavar santhai<small>${esc(UZ.market||'Sulur')} · per kg · government Agmarknet data</small></h2>
-<table class="uzt"><thead><tr><th>Item</th><th>Latest</th><th>Range</th><th>Date</th></tr></thead><tbody>${CAT.filter(c=>uzFor(c.k)).map(c=>{const u=uzFor(c.k),l=UZ.prices[c.k],p=l.length>1?l[l.length-2]:null,ch=p?Math.round((u.avg-p.avg)*10)/10:0;return `<tr><td><b>${esc(c.ta)}</b><br><span class="en">${esc(c.en)}</span></td><td><b>₹${u.avg}</b>${p&&ch?`<br><span style="font-size:12px;font-weight:700;color:${ch>0?'var(--tom)':'#2f8a4f'}">${ch>0?'▲':'▼'} ₹${Math.abs(ch)}</span>`:''}</td><td>${u.min!=null?`₹${u.min}–${u.max}`:'—'}</td><td>${fmt(u.d)}</td></tr>`}).join('')}</tbody></table>`:''}
+<table class="uzt"><thead><tr><th>Item</th><th>Latest</th><th>Range</th><th>Date</th></tr></thead><tbody>${CAT.filter(c=>uzFor(c.k)).map(c=>{const u=uzFor(c.k),l=UZ.prices[c.k],p=l.length>1?l[l.length-2]:null,ch=p?Math.round((u.avg-p.avg)*10)/10:0;return `<tr><td><b>${esc(c.ta)}</b><br><span class="en">${esc(c.en)}</span></td><td><b>₹${u.avg}</b>${p&&ch?`<br><span style="font-size:12px;font-weight:700;color:${ch>0?'var(--red-t)':'var(--grn-t)'}">${ch>0?'▲':'▼'} ₹${Math.abs(ch)}</span>`:''}</td><td>${u.min!=null?`₹${u.min}–${u.max}`:'—'}</td><td>${fmt(u.d)}</td></tr>`}).join('')}</tbody></table>`:''}
 <h2 style="font-size:18px;margin-top:22px">கடைகள் · Vendors</h2>
 ${S.vendors.length?`<div class="vlist">${S.vendors.map((v,i)=>`<span>${esc(v)} <small class="muted">${vCount[v]||0}</small><button data-a="vdel" data-i="${i}" aria-label="Remove vendor ${esc(v)}">×</button></span>`).join('')}</div>`:'<p class="muted">Add vendors while entering a price, e.g. “Murugan anna”, “Corner stall”.</p>'}
 <h2 style="font-size:18px;margin-top:22px">காப்பு · Backup</h2>
@@ -478,7 +385,7 @@ const closeSheet=()=>{$('sheet').classList.remove('on');sheetItem=null};
 function commitTick(withPrice){
   const x=sheetItem;if(!x)return;
   const v=parseFloat($('pIn').value);
-  x.done=true;x.dt=Date.now();x.v=sheetV;
+  x.done=true;x.dt=Date.now();x.v=sheetV;lastTick=x.id;
   if(x.pid)S.prices=S.prices.filter(p=>p.id!==x.pid);
   if(withPrice&&v>0){x.pr=v;x.pid=uid();S.prices.push({id:x.pid,k:x.k,n:x.n,d:iso(today()),p:v,u:x.u,q:x.q,v:sheetV,t:Date.now()})}
   else{x.pr=null;x.pid=null}
@@ -504,6 +411,7 @@ function render(){
   const tt=tripTotals();$('kSpend').textContent=tt.length?rs(tt[0][1]):'₹0';
   $('dList').hidden=!todo;$('dList').textContent=todo;$('dHome').hidden=!soon;$('dHome').textContent=soon;
   if(qFocus){const i=$('q');i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+  lastPop='';lastTick='';
   try{if(location.hash.slice(1)!==tab)history.replaceState(null,'','#'+tab)}catch(e){}
 }
 const go=t=>{tab=t;render();scrollTo(0,0)};
