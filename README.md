@@ -41,11 +41,11 @@ Everything you enter (lists, prices, vendors, what's at home) is stored **only o
 
 ## How it's built
 
-- A single page, [`index.html`](index.html), plus a small service worker ([`sw.js`](sw.js)) for offline use and a [`manifest.json`](manifest.json) so it installs like an app. No build step, no server, no accounts.
+- A single page, [`index.html`](index.html), with the item list in [`catalog.js`](catalog.js), plus a small service worker ([`sw.js`](sw.js)) for offline use and a [`manifest.json`](manifest.json) so it installs like an app. No build step, no server, no accounts.
 - Hosted free on **GitHub Pages**. [`.github/workflows/site.yml`](.github/workflows/site.yml) publishes the site on every change.
 - [`.github/workflows/photos.yml`](.github/workflows/photos.yml) runs [`scripts/fetch_photos.py`](scripts/fetch_photos.py) when the photo choices change: it searches Commons, checks the licence, removes the background (rembg) and writes `img/<item>.webp` and the credits.
   - To use a specific photo, add it to [`scripts/photo_overrides.json`](scripts/photo_overrides.json), e.g. `"tomato": ["Exact Commons file name.jpg"]`. Use `null` to keep the drawing.
-- [`scripts/items.json`](scripts/items.json) lists the items with their photo searches and market-name patterns. Names, Tamil spellings and shelf-life days live in `index.html` (search for `RAW=`).
+- [`scripts/items.json`](scripts/items.json) lists the items with their photo searches and market-name patterns. Names, Tamil spellings, drawings and shelf-life days live in [`catalog.js`](catalog.js).
 
 ### Uzhavar santhai prices
 
